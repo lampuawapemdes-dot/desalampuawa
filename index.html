@@ -1086,25 +1086,18 @@
       }
 @media (max-width: 768px) {
   .header-inner {
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    flex-wrap: nowrap !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
     padding: 10px 14px !important;
   }
 
-  /* Sembunyikan daftar vertikal ganda / drawer sisa jika ikut muncul */
-  .nav-mobile,
-  #navMobile,
-  #navigasi .desa-nav-close,
-  #navigasi [class*="close"] {
-    display: none !important;
-  }
-
-  /* Jadikan navigasi modular ringkas di HP */
-  #navigasi {
-    flex: 0 0 auto !important;
-    width: auto !important;
+  #navigasi,
+  #navigasi .desa-nav,
+  #navigasi .desa-nav-list {
+    width: 100% !important;
+    max-width: 100% !important;
   }
 
   #navigasi .desa-nav-list {
@@ -1112,20 +1105,30 @@
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
     gap: 6px !important;
-    max-width: 58vw !important;
-    scrollbar-width: none;
+    padding-bottom: 2px;
   }
 
-  #navigasi .desa-nav-list::-webkit-scrollbar {
-    display: none;
+  #navigasi .desa-nav-item {
+    position: static !important;
+    flex: 0 0 auto !important;
   }
 
   #navigasi .desa-nav-link,
   #navigasi .desa-nav-trigger {
-    white-space: nowrap !important;
-    padding: 6px 10px !important;
+    width: auto !important;
+    padding: 7px 10px !important;
     font-size: 12.5px !important;
-    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  #navigasi .desa-nav-dropdown {
+    position: fixed !important;
+    left: 14px !important;
+    right: 14px !important;
+    top: auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    z-index: 400 !important;
   }
 }
     </style>
