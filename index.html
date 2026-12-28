@@ -1157,7 +1157,7 @@
           <a href="#layanan" class="nav-cta">Layanan</a>
         </nav> -->
 
-        <button
+        <!-- <button
           class="menu-btn"
           id="menuToggle"
           aria-label="Buka menu"
@@ -1166,9 +1166,9 @@
         >
           <span></span><span></span><span></span>
         </button>
-      </div>
+      </div> -->
 
-      <nav class="nav-mobile" id="navMobile" aria-label="Navigasi mobile">
+      <!-- <nav class="nav-mobile" id="navMobile" aria-label="Navigasi mobile">
         <a href="#sambutan" onclick="tutupMenu()">Sambutan</a>
         <a href="#visi-misi" onclick="tutupMenu()">Visi &amp; Misi</a>
         <a href="#struktur" onclick="tutupMenu()">SOTK &amp; BPD</a>
@@ -1180,7 +1180,7 @@
         <a href="#layanan" class="nav-cta" onclick="tutupMenu()"
           >Layanan Surat</a
         >
-      </nav>
+      </nav> -->
     </header>
 
     <div class="ticker-bar" aria-label="Pengumuman berjalan">
@@ -1918,22 +1918,26 @@
       }
 
       const menuToggle = document.getElementById("menuToggle");
-      const navMobile = document.getElementById("navMobile");
-      function tutupMenu() {
-        navMobile.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      }
-      menuToggle.addEventListener("click", () => {
-        const isOpen = navMobile.classList.toggle("open");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          tutupMenu();
-          tutupModal();
-        }
-      });
+const navMobile = document.getElementById("navMobile");
 
+function tutupMenu() {
+  if (navMobile) navMobile.classList.remove("open");
+  if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
+}
+
+if (menuToggle && navMobile) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navMobile.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    tutupMenu();
+    if (typeof tutupModal === "function") tutupModal();
+  }
+});
       // State Grafik Multi-Filter
       let chartState = {
         tingkat: "dusun",
