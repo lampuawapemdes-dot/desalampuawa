@@ -1084,39 +1084,50 @@
         background: #295255;
         color: #f0f5f7;
       }
-      @media (max-width: 768px) {
-        .header-inner {
-          flex-direction: column;
-          align-items: stretch;
-          gap: 8px;
-        }
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    padding: 10px 14px !important;
+  }
 
-        #navigasi,
-        #navigasi .desa-nav,
-        #navigasi .desa-nav-list {
-          width: 100%;
-        }
+  /* Sembunyikan daftar vertikal ganda / drawer sisa jika ikut muncul */
+  .nav-mobile,
+  #navMobile,
+  #navigasi .desa-nav-close,
+  #navigasi [class*="close"] {
+    display: none !important;
+  }
 
-        #navigasi .desa-nav-list {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 6px;
-        }
+  /* Jadikan navigasi modular ringkas di HP */
+  #navigasi {
+    flex: 0 0 auto !important;
+    width: auto !important;
+  }
 
-        #navigasi .desa-nav-link,
-        #navigasi .desa-nav-trigger {
-          width: 100%;
-          justify-content: space-between;
-          padding: 8px 10px;
-          font-size: 13px;
-        }
+  #navigasi .desa-nav-list {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    max-width: 58vw !important;
+    scrollbar-width: none;
+  }
 
-        #navigasi .desa-nav-dropdown {
-          position: static;
-          width: 100%;
-          min-width: 0;
-        }
-      }
+  #navigasi .desa-nav-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  #navigasi .desa-nav-link,
+  #navigasi .desa-nav-trigger {
+    white-space: nowrap !important;
+    padding: 6px 10px !important;
+    font-size: 12.5px !important;
+    flex-shrink: 0 !important;
+  }
+}
     </style>
   </head>
   <body>
