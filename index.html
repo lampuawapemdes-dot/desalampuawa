@@ -92,7 +92,8 @@
         align-items: center;
         gap: 11px;
         text-decoration: none;
-        flex-shrink: 0;
+        min-width: 0;
+        flex: 1 1 220px;
       }
       .logo-badge {
         width: 44px;
@@ -1082,6 +1083,39 @@
       #navigasi .desa-nav-sublink.is-active {
         background: #295255;
         color: #f0f5f7;
+      }
+      @media (max-width: 768px) {
+        .header-inner {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 8px;
+        }
+
+        #navigasi,
+        #navigasi .desa-nav,
+        #navigasi .desa-nav-list {
+          width: 100%;
+        }
+
+        #navigasi .desa-nav-list {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 6px;
+        }
+
+        #navigasi .desa-nav-link,
+        #navigasi .desa-nav-trigger {
+          width: 100%;
+          justify-content: space-between;
+          padding: 8px 10px;
+          font-size: 13px;
+        }
+
+        #navigasi .desa-nav-dropdown {
+          position: static;
+          width: 100%;
+          min-width: 0;
+        }
       }
     </style>
   </head>
