@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil Wilayah — Desa Lampuawa</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: #f0f5f7;
+        color: #162623;
+        line-height: 1.6;
+      }
+
+      /* Header & Navigasi */
+      header {
+        background: #ffffff;
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        border-bottom: 1px solid rgba(22, 38, 35, 0.12);
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      }
+
+      .header-inner {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 10px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+        color: #162623;
+      }
+
+      .brand-text h1 {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.2;
+        color: #295255;
+      }
+
+      .brand-text p {
+        margin: 0;
+        font-size: 0.72rem;
+        color: #577877;
+        font-weight: 600;
+      }
+
+      #navigasi .desa-nav {
+        position: relative;
+        z-index: 60;
+      }
+
+      #navigasi .desa-nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      #navigasi .desa-nav-item {
+        position: relative;
+      }
+
+      #navigasi .desa-nav-link,
+      #navigasi .desa-nav-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #162623;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      #navigasi .desa-nav-link:hover,
+      #navigasi .desa-nav-trigger:hover,
+      #navigasi .desa-nav-item.is-open .desa-nav-trigger {
+        background: rgba(41, 82, 85, 0.12);
+      }
+
+      #navigasi .desa-nav-dropdown {
+        display: none;
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        min-width: 220px;
+        padding: 6px;
+        border-radius: 10px;
+        background: #f0f5f7;
+        border: 1px solid rgba(22, 38, 35, 0.14);
+        box-shadow: 0 12px 26px rgba(22, 38, 35, 0.18);
+        z-index: 300;
+      }
+
+      #navigasi .desa-nav-item.is-open .desa-nav-dropdown {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      #navigasi .desa-nav-sublink {
+        padding: 8px 12px;
+        border-radius: 7px;
+        color: #162623;
+        font-size: 14px;
+        text-decoration: none;
+      }
+
+      #navigasi .desa-nav-sublink:hover,
+      #navigasi .desa-nav-link.is-active,
+      #navigasi .desa-nav-sublink.is-active {
+        background: #295255;
+        color: #f0f5f7;
+      }
+
+      /* Konten Profil Wilayah */
+      .container {
+        max-width: 1140px;
+        margin: 24px auto;
+        padding: 0 18px 40px;
+      }
+
+      .profil-hero {
+        background: #295255;
+        color: #f0f5f7;
+        padding: 28px 24px;
+        border-radius: 14px;
+        margin-bottom: 20px;
+      }
+
+      .profil-hero h2 {
+        margin: 0 0 6px;
+        font-size: 1.6rem;
+      }
+
+      .profil-hero p {
+        margin: 0;
+        color: rgba(240, 245, 247, 0.9);
+        font-size: 0.95rem;
+      }
+
+      .profil-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+
+      .profil-card {
+        background: #ffffff;
+        border: 1px solid rgba(22, 38, 35, 0.12);
+        border-radius: 12px;
+        padding: 18px 20px;
+        box-shadow: 0 4px 12px rgba(22, 38, 35, 0.04);
+      }
+
+      .profil-card h3 {
+        margin: 0 0 10px;
+        font-size: 1.05rem;
+        color: #295255;
+        border-bottom: 2px solid #f0f5f7;
+        padding-bottom: 6px;
+      }
+
+      .profil-card ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .profil-card li {
+        margin-bottom: 6px;
+      }
+
+      .profil-card code {
+        background: #f0f5f7;
+        padding: 2px 6px;
+        border-radius: 5px;
+        font-size: 0.9rem;
+      }
+
+      .btn-link {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 8px 14px;
+        background: #295255;
+        color: #f0f5f7;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+
+      .btn-link:hover {
+        background: #1f3f41;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <div class="brand-text">
+            <h1>DESA LAMPUAWA</h1>
+            <p>KEC. SUKAMAJU, KAB. LUWU UTARA</p>
+          </div>
+        </a>
+        <div id="navigasi"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="profil-hero">
+        <h2>Profil Wilayah Desa Lampuawa</h2>
+        <p>
+          Desa Lampuawa adalah sebuah desa di Kecamatan Sukamaju yang tumbuh
+          sebagai simpul ruang, batas dan aktifitas masyarakat setempat. Berikut
+          adalah gambaran umum letak geografis, wilayah administratif, dan titik
+          koordinat Desa Lampuawa.
+        </p>
+      </section>
+
+      <div class="profil-grid">
+        <section class="profil-card">
+          <h3>Ringkasan Wilayah</h3>
+          <ul>
+            <li><strong>Status:</strong> Desa Definitif</li>
+            <li><strong>Kecamatan:</strong> Sukamaju</li>
+            <li><strong>Kabupaten:</strong> Luwu Utara</li>
+            <li><strong>Provinsi:</strong> Sulawesi Selatan</li>
+            <li><strong>Luas Wilayah:</strong> 8.992,43 Ha</li>
+            <li><strong>Jumlah Dusun:</strong> 6 Dusun</li>
+            <li><strong>Jumlah Kepala Keluarga:</strong> 624 KK</li>
+          </ul>
+        </section>
+
+        <section class="profil-card">
+          <h3>Kawasan Administratif</h3>
+          <ul>
+            <li>
+              <strong>Batas Wilayah:</strong>
+            </li>
+            <li><strong>Sebelah Utara</strong> Desa Uraso</li>
+            <li><strong>Sebelah Timur</strong> Desa Minanga Tallu</li>
+            <li><strong>Sebelah Selatan</strong> Desa Cendana Putih II</li>
+            <li><strong>Sebelah Barat</strong> Desa Uraso</li>
+            <li>
+              <strong>Wilayah Administratif :</strong> UPT Pongkase (4 Km dari
+              Pusat Desa)
+            </li>
+          </ul>
+        </section>
+
+        <section class="profil-card">
+          <h3>Titik Koordinat Peta</h3>
+          <ul>
+            <li>
+              <strong>Kantor Desa Lampuawa:</strong><br /><code
+                >-2.56733, 120.409813</code
+              >
+            </li>
+            <li>
+              <strong>Titik Wilayah Desa:</strong><br /><code
+                >-2.57045, 120.408856</code
+              >
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <script src="data-navigasi.js"></script>
+    <script src="navigasi.js"></script>
+  </body>
+</html>

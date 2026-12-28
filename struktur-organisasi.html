@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Struktur Organisasi &amp; BPD — Desa Lampuawa</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: #eef4f5;
+        color: #162623;
+        line-height: 1.45;
+      }
+
+      header {
+        background: #ffffff;
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        border-bottom: 1px solid rgba(22, 38, 35, 0.12);
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      }
+
+      .header-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 10px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        text-decoration: none;
+        color: #162623;
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 1rem;
+        color: #295255;
+      }
+      .brand p {
+        margin: 0;
+        font-size: 0.72rem;
+        color: #577877;
+        font-weight: 600;
+      }
+
+      /* Navigasi */
+      #navigasi .desa-nav {
+        position: relative;
+        z-index: 60;
+      }
+      #navigasi .desa-nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      #navigasi .desa-nav-item {
+        position: relative;
+      }
+      #navigasi .desa-nav-link,
+      #navigasi .desa-nav-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #162623;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      #navigasi .desa-nav-link:hover,
+      #navigasi .desa-nav-trigger:hover,
+      #navigasi .desa-nav-item.is-open .desa-nav-trigger {
+        background: rgba(41, 82, 85, 0.12);
+      }
+      #navigasi .desa-nav-dropdown {
+        display: none;
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        min-width: 220px;
+        padding: 6px;
+        border-radius: 10px;
+        background: #f0f5f7;
+        border: 1px solid rgba(22, 38, 35, 0.14);
+        box-shadow: 0 12px 26px rgba(22, 38, 35, 0.18);
+        z-index: 300;
+      }
+      #navigasi .desa-nav-item.is-open .desa-nav-dropdown {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      #navigasi .desa-nav-sublink {
+        padding: 8px 12px;
+        border-radius: 7px;
+        color: #162623;
+        font-size: 14px;
+        text-decoration: none;
+      }
+      #navigasi .desa-nav-sublink:hover,
+      #navigasi .desa-nav-link.is-active,
+      #navigasi .desa-nav-sublink.is-active {
+        background: #295255;
+        color: #f0f5f7;
+      }
+
+      .container {
+        max-width: 1260px;
+        margin: 22px auto 48px;
+        padding: 0 18px;
+      }
+
+      .sotk-hero {
+        background: linear-gradient(135deg, #1f4346, #2f6366);
+        color: #f4f8f9;
+        padding: 22px 24px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+        box-shadow: 0 8px 20px rgba(22, 38, 35, 0.1);
+      }
+
+      .sotk-hero h2 {
+        margin: 0 0 4px;
+        font-size: 1.45rem;
+      }
+      .sotk-hero p {
+        margin: 0;
+        font-size: 0.92rem;
+        opacity: 0.9;
+      }
+
+      .section-card {
+        background: #ffffff;
+        border: 1px solid rgba(22, 38, 35, 0.12);
+        border-radius: 14px;
+        padding: 24px 20px 28px;
+        margin-bottom: 22px;
+        overflow-x: auto;
+        box-shadow: 0 6px 20px rgba(22, 38, 35, 0.05);
+        scroll-margin-top: 84px;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(22, 38, 35, 0.1);
+      }
+
+      .section-header h3 {
+        margin: 0 0 4px;
+        color: #295255;
+        font-size: 1.2rem;
+      }
+
+      .section-header p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: #577877;
+      }
+
+      /* ================= SOTK / STPD ================= */
+      .org-canvas {
+        min-width: 1060px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .node {
+        min-width: 185px;
+        padding: 11px 14px;
+        border-radius: 10px;
+        text-align: center;
+        background: #f8fbfc;
+        border: 1.5px solid #295255;
+        box-shadow: 0 3px 8px rgba(22, 38, 35, 0.06);
+      }
+
+      .node-role {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #577877;
+      }
+
+      .node-name {
+        margin-top: 3px;
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #162623;
+      }
+
+      .node.kades {
+        background: #295255;
+        border-color: #1b383a;
+        min-width: 230px;
+      }
+      .node.kades .node-role {
+        color: #cfe2e3;
+      }
+      .node.kades .node-name {
+        color: #ffffff;
+        font-size: 1rem;
+      }
+
+      .node.bpd-ref {
+        background: #fff7e8;
+        border-color: #b7791f;
+        border-style: dashed;
+        min-width: 200px;
+        text-decoration: none;
+        display: block;
+      }
+      .node.bpd-ref .node-role {
+        color: #975a16;
+      }
+
+      .node.sekdes {
+        background: #e3eff1;
+        border-color: #295255;
+        min-width: 230px;
+      }
+
+      .node.kasi {
+        background: #fffaf0;
+        border-color: #c68b2c;
+      }
+
+      .node.kaur {
+        background: #eef5f7;
+        border-color: #295255;
+      }
+
+      .node.kadus {
+        background: #ffffff;
+        border-color: #3d6b6e;
+        min-width: 0;
+        padding: 10px 8px;
+      }
+
+      .node.operator {
+        background: #f1f7f5;
+        border-color: #4b7c74;
+        min-width: 240px;
+      }
+
+      .pimpinan-stack {
+        position: relative;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .pimpinan-top-row {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+
+      .pimpinan-bpd-slot {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        padding-left: 24px;
+      }
+
+      .pimpinan-konektor {
+        flex: 1;
+        height: 0;
+        margin: 0 14px;
+        border-top: 2px dashed #577877;
+      }
+
+      .pimpinan-kades-slot {
+        grid-column: 2;
+        display: flex;
+        justify-content: center;
+        z-index: 2;
+      }
+
+      .pimpinan-right-spacer {
+        grid-column: 3;
+      }
+
+      .v-line {
+        width: 2px;
+        height: 26px;
+        background: #295255;
+      }
+
+      .branch-wrap {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        position: relative;
+        padding-top: 22px;
+      }
+
+      .branch-wrap::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 25%;
+        right: 25%;
+        height: 2px;
+        background: #295255;
+      }
+
+      .branch-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+      }
+
+      .branch-col::before {
+        content: "";
+        position: absolute;
+        top: -22px;
+        width: 2px;
+        height: 22px;
+        background: #295255;
+      }
+
+      .branch-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #295255;
+        margin-bottom: 10px;
+      }
+
+      .pair-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(175px, 1fr));
+        gap: 12px;
+        width: 100%;
+      }
+
+      .kadus-wrap {
+        width: 100%;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 2px solid #295255;
+      }
+
+      .section-tag {
+        text-align: center;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #295255;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .kadus-row {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(155px, 1fr));
+        gap: 10px;
+      }
+
+      .operator-wrap {
+        width: 100%;
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 2px dashed rgba(41, 82, 85, 0.45);
+      }
+
+      .operator-row {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      /* ================= BPD ================= */
+      .bpd-tree {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .bpd-node {
+        min-width: 220px;
+        max-width: 290px;
+        padding: 12px 18px;
+        border-radius: 10px;
+        text-align: center;
+        border: 1.5px solid #295255;
+        background: #f6f9fa;
+        box-shadow: 0 3px 8px rgba(22, 38, 35, 0.06);
+      }
+
+      .bpd-node.ketua {
+        background: #295255;
+        border-color: #183234;
+      }
+      .bpd-node.ketua .bpd-role {
+        color: #d6e7e8;
+      }
+      .bpd-node.ketua .bpd-name {
+        color: #ffffff;
+        font-size: 1.02rem;
+      }
+
+      .bpd-node.wakil {
+        background: #e7f0f1;
+      }
+      .bpd-node.sekretaris {
+        background: #f3f7f8;
+      }
+
+      .bpd-role {
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #577877;
+      }
+
+      .bpd-name {
+        margin-top: 3px;
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: #162623;
+      }
+
+      .bpd-vline {
+        width: 2px;
+        height: 24px;
+        background: #295255;
+      }
+
+      .bpd-members {
+        width: 100%;
+        max-width: 680px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(210px, 1fr));
+        gap: 24px;
+        position: relative;
+        padding-top: 22px;
+      }
+
+      .bpd-members::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 25%;
+        right: 25%;
+        height: 2px;
+        background: #295255;
+      }
+
+      .bpd-member-col {
+        display: flex;
+        justify-content: center;
+        position: relative;
+      }
+
+      .bpd-member-col::before {
+        content: "";
+        position: absolute;
+        top: -22px;
+        width: 2px;
+        height: 22px;
+        background: #295255;
+      }
+
+      .bpd-member-col .bpd-node {
+        width: 100%;
+        max-width: none;
+      }
+
+      .bpd-table-wrap {
+        margin-top: 26px;
+        overflow-x: auto;
+      }
+
+      .bpd-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+
+      .bpd-table th,
+      .bpd-table td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid rgba(22, 38, 35, 0.12);
+      }
+
+      .bpd-table th {
+        background: #f0f5f7;
+        color: #295255;
+        font-weight: 700;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+
+      .btn-link {
+        display: inline-block;
+        padding: 8px 14px;
+        background: #295255;
+        color: #f0f5f7;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+
+      .btn-link.secondary {
+        background: transparent;
+        color: #295255;
+        border: 1px solid #295255;
+      }
+
+      @media (max-width: 560px) {
+        .bpd-members {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          padding-top: 0;
+        }
+        .bpd-members::before,
+        .bpd-member-col::before {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <h1>DESA LAMPUAWA</h1>
+          <p>KEC. SUKAMAJU, KAB. LUWU UTARA</p>
+        </a>
+        <div id="navigasi"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="sotk-hero">
+        <h2>Struktur Organisasi Pemerintah Desa &amp; BPD</h2>
+        <p>
+          Desa Lampuawa, Kecamatan Sukamaju, Kabupaten Luwu Utara, Sulawesi
+          Selatan.
+        </p>
+      </section>
+
+      <!-- BAGIAN 1: STPD / SOTK PEMERINTAH DESA -->
+      <section class="section-card" id="pemdes">
+        <div class="section-header">
+          <h3>Struktur Organisasi Pemerintah Desa (SOTK / STPD)</h3>
+          <p>
+            Klik kotak BPD di sebelah kiri untuk langsung menuju bagan anggota
+            BPD di bawah.
+          </p>
+        </div>
+
+        <div class="org-canvas">
+          <div class="pimpinan-stack">
+            <div class="pimpinan-top-row">
+              <div class="pimpinan-bpd-slot">
+                <a href="#bpd" class="node bpd-ref">
+                  <div class="node-role">Badan Permusyawaratan Desa</div>
+                  <div class="node-name">BPD</div>
+                </a>
+                <div class="pimpinan-konektor" aria-hidden="true"></div>
+              </div>
+
+              <div class="pimpinan-kades-slot">
+                <div class="node kades">
+                  <div class="node-role">Kepala Desa</div>
+                  <div class="node-name">HAERUDDIN</div>
+                </div>
+              </div>
+
+              <div class="pimpinan-right-spacer" aria-hidden="true"></div>
+            </div>
+
+            <div class="v-line"></div>
+
+            <div class="node sekdes">
+              <div class="node-role">Sekretaris Desa</div>
+              <div class="node-name">ABDUL WAHAB, S.Hut</div>
+            </div>
+          </div>
+
+          <div class="v-line"></div>
+
+          <div class="branch-wrap">
+            <div class="branch-col">
+              <div class="branch-label">Kepala Seksi (Pelaksana Teknis)</div>
+              <div class="pair-grid">
+                <div class="node kasi">
+                  <div class="node-role">Kasi Pemerintahan</div>
+                  <div class="node-name">HAERULLAH, SE</div>
+                </div>
+                <div class="node kasi">
+                  <div class="node-role">Kasi Pelayanan</div>
+                  <div class="node-name">ESTI, S.Pd</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="branch-col">
+              <div class="branch-label">Kepala Urusan (Kesekretariatan)</div>
+              <div class="pair-grid">
+                <div class="node kaur">
+                  <div class="node-role">Kaur Umum</div>
+                  <div class="node-name">SHILDA</div>
+                </div>
+                <div class="node kaur">
+                  <div class="node-role">Kaur Keuangan</div>
+                  <div class="node-name">HERDIANTO</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kadus-wrap">
+            <div class="section-tag">Kepala Dusun (Pelaksana Kewilayahan)</div>
+            <div class="kadus-row">
+              <div class="node kadus">
+                <div class="node-role">Kadus Lampuawa</div>
+                <div class="node-name">YULIANI</div>
+              </div>
+              <div class="node kadus">
+                <div class="node-role">Kadus Pongko</div>
+                <div class="node-name">NAHJARAMIL</div>
+              </div>
+              <div class="node kadus">
+                <div class="node-role">Kadus Pongkase</div>
+                <div class="node-name">SUBAIR</div>
+              </div>
+              <div class="node kadus">
+                <div class="node-role">Kadus Salumasapi</div>
+                <div class="node-name">ARWIN ARIF</div>
+              </div>
+              <div class="node kadus">
+                <div class="node-role">Kadus Todengen</div>
+                <div class="node-name">RUSMAN</div>
+              </div>
+              <div class="node kadus">
+                <div class="node-role">Kadus Salassa</div>
+                <div class="node-name">MUH REZHA. H</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="operator-wrap">
+            <div class="section-tag">Operator Desa</div>
+            <div class="operator-row">
+              <div class="node operator">
+                <div class="node-role">Operator Komputer</div>
+                <div class="node-name">NUR FADILLAH</div>
+              </div>
+              <div class="node operator">
+                <div class="node-role">Operator Profil Desa</div>
+                <div class="node-name">MUH. RIVANDI</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAGIAN 2: BPD -->
+      <section class="section-card" id="bpd">
+        <div class="section-header">
+          <h3>Struktur Badan Permusyawaratan Desa (BPD)</h3>
+          <p>Desa Lampuawa, Kecamatan Sukamaju, Kabupaten Luwu Utara.</p>
+        </div>
+
+        <div class="bpd-tree">
+          <div class="bpd-node ketua">
+            <div class="bpd-role">Ketua</div>
+            <div class="bpd-name">SOERATNO</div>
+          </div>
+          <div class="bpd-vline"></div>
+
+          <div class="bpd-node wakil">
+            <div class="bpd-role">Wakil Ketua</div>
+            <div class="bpd-name">MASKUN</div>
+          </div>
+          <div class="bpd-vline"></div>
+
+          <div class="bpd-node sekretaris">
+            <div class="bpd-role">Sekretaris</div>
+            <div class="bpd-name">ASRIADI</div>
+          </div>
+          <div class="bpd-vline"></div>
+
+          <div class="bpd-members">
+            <div class="bpd-member-col">
+              <div class="bpd-node">
+                <div class="bpd-role">Anggota</div>
+                <div class="bpd-name">HAMKA</div>
+              </div>
+            </div>
+            <div class="bpd-member-col">
+              <div class="bpd-node">
+                <div class="bpd-role">Anggota</div>
+                <div class="bpd-name">HJ. ERNAWATI</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="data-navigasi.js"></script>
+    <script src="navigasi.js"></script>
+  </body>
+</html>

@@ -2,25 +2,47 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="google-site-verification"
-      content="d5SNuL_RnpGKAbeM6DOOt3OSRauw_9nT_PqLEWQcXmM"
-    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Website Resmi Pemerintah Desa Lampuawa</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
     <style>
       :root {
+        /* Palet Hijau Zamrud & Emas Lembut (Default Terang) */
         --primary: #065f46;
         --primary-dark: #064e3b;
-        --primary-soft: #ecfdf5;
+        --primary-soft: rgba(6, 95, 70, 0.08);
+        --accent: #d97706;
+        --accent-dark: #b45309;
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-alt: #f1f5f9;
+        --text: #1e293b;
+        --muted: #64748b;
+        --border: #e2e8f0;
+      }
+
+      /* Mode Gelap */
+      body.dark-mode {
+        --primary: #34d399;
+        --primary-dark: #064e3b;
+        --primary-soft: rgba(52, 211, 153, 0.14);
         --accent: #f59e0b;
         --accent-dark: #d97706;
-        --bg: #f4f7f5;
-        --surface: #ffffff;
-        --text: #111827;
-        --muted: #6b7280;
-        --border: #e5e7eb;
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --surface-alt: #162032;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #334155;
       }
 
       * {
@@ -37,18 +59,24 @@
         background: var(--bg);
         color: var(--text);
         line-height: 1.5;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      section,
+      .stats-grid {
+        scroll-margin-top: 84px;
       }
 
       /* Navbar Modern & Rapi */
       header {
-        background: rgba(255, 255, 255, 0.96);
-        -webkit-backdrop-filter: blur(10px);
-        backdrop-filter: blur(10px);
+        background: var(--surface);
         position: sticky;
         top: 0;
-        z-index: 100;
-        border-bottom: 1px solid rgba(6, 95, 70, 0.08);
-        box-shadow: 0 4px 18px rgba(6, 78, 59, 0.06);
+        z-index: 200;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       }
       .header-inner {
         max-width: 1140px;
@@ -70,21 +98,17 @@
         width: 44px;
         height: 44px;
         border-radius: 12px;
-        background: linear-gradient(
-          145deg,
-          var(--primary),
-          var(--primary-dark)
-        );
+        background: linear-gradient(145deg, #065f46, #064e3b);
         border: 2px solid var(--accent);
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 3px 10px rgba(6, 95, 70, 0.18);
+        box-shadow: 0 3px 10px rgba(6, 95, 70, 0.2);
       }
       .brand-text h1 {
         margin: 0;
         font-size: 1rem;
-        color: var(--primary-dark);
+        color: var(--primary);
         letter-spacing: 0.4px;
         font-weight: 800;
         line-height: 1.15;
@@ -103,7 +127,7 @@
         gap: 4px;
       }
       .nav-desktop a {
-        color: #374151;
+        color: var(--text);
         text-decoration: none;
         padding: 8px 11px;
         border-radius: 9px;
@@ -116,22 +140,22 @@
       }
       .nav-desktop a:hover {
         background: var(--primary-soft);
-        color: var(--primary-dark);
+        color: var(--primary);
       }
       .nav-desktop a.nav-cta {
         margin-left: 6px;
-        background: var(--primary);
+        background: #065f46;
         color: #ffffff;
         padding: 8px 14px;
       }
       .nav-desktop a.nav-cta:hover {
-        background: var(--primary-dark);
+        background: #064e3b;
         color: #fbbf24;
       }
 
       .menu-btn {
         background: var(--primary-soft);
-        border: 1px solid rgba(6, 95, 70, 0.16);
+        border: 1px solid var(--border);
         width: 42px;
         height: 42px;
         border-radius: 10px;
@@ -146,7 +170,7 @@
         display: block;
         width: 20px;
         height: 2.2px;
-        background: var(--primary-dark);
+        background: var(--primary);
         border-radius: 999px;
         transition:
           transform 0.2s ease,
@@ -165,7 +189,7 @@
       .nav-mobile {
         display: none;
         flex-direction: column;
-        background: #ffffff;
+        background: var(--surface);
         border-top: 1px solid var(--border);
         padding: 10px 18px 16px;
         gap: 4px;
@@ -183,12 +207,12 @@
       }
       .nav-mobile a:hover {
         background: var(--primary-soft);
-        color: var(--primary-dark);
+        color: var(--primary);
       }
       .nav-mobile a.nav-cta {
         margin-top: 6px;
-        background: var(--primary);
-        color: #fff;
+        background: #065f46;
+        color: #ffffff;
         text-align: center;
       }
 
@@ -202,14 +226,56 @@
         }
       }
 
+      /* Running Text / Ticker Info */
+      .ticker-bar {
+        display: flex;
+        align-items: stretch;
+        background: linear-gradient(90deg, #064e3b, #065f46 55%, #b45309);
+        color: #ffffff;
+        overflow: hidden;
+        border-bottom: 2px solid var(--accent);
+      }
+      .ticker-badge {
+        background: var(--accent);
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 0.8rem;
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        z-index: 2;
+      }
+      .ticker-track {
+        flex: 1;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+      }
+      .ticker-text {
+        white-space: nowrap;
+        padding-left: 100%;
+        font-size: 0.85rem;
+        font-weight: 500;
+        animation: tickerMove 26s linear infinite;
+      }
+      .ticker-track:hover .ticker-text {
+        animation-play-state: paused;
+      }
+      @keyframes tickerMove {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
       /* Hero */
       .hero {
-        background: linear-gradient(
-          160deg,
-          var(--primary-dark),
-          var(--primary)
-        );
-        color: #fff;
+        background: linear-gradient(160deg, #064e3b, #065f46);
+        color: #f8fafc;
         padding: 40px 20px 48px;
       }
       .hero-inner {
@@ -222,7 +288,7 @@
         gap: 8px;
         background: rgba(255, 255, 255, 0.08);
         border: 1px solid rgba(251, 191, 36, 0.45);
-        color: #d1fae5;
+        color: #ecfdf5;
         padding: 6px 14px;
         border-radius: 999px;
         font-size: 0.8rem;
@@ -233,7 +299,7 @@
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: var(--accent);
+        background: #fbbf24;
         display: inline-block;
       }
       .hero h2 {
@@ -257,7 +323,7 @@
         display: flex;
         flex-direction: column;
         gap: 12px;
-        max-width: 420px;
+        max-width: 440px;
       }
       @media (min-width: 600px) {
         .hero-actions {
@@ -277,27 +343,27 @@
         cursor: pointer;
       }
       .btn-primary-amber {
-        background: var(--accent);
-        color: var(--primary-dark);
-        box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+        background: #d97706;
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
       }
       .btn-outline-light {
-        background: rgba(255, 255, 255, 0.06);
-        color: #fff;
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
         border: 1.5px solid rgba(255, 255, 255, 0.35);
       }
 
       /* Konten Utama */
       main {
         max-width: 1140px;
-        margin: 24px auto 40px;
+        margin: 24px auto 48px;
         padding: 0 16px;
       }
       .stats-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
-        margin-bottom: 20px;
+        margin-bottom: 16px;
       }
       @media (min-width: 768px) {
         .stats-grid {
@@ -308,7 +374,8 @@
         background: var(--surface);
         padding: 18px 14px;
         border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        border: 1px solid var(--border);
         border-top: 4px solid var(--accent);
         text-align: center;
       }
@@ -323,16 +390,74 @@
         margin-top: 4px;
       }
 
+      /* 4 Kartu Pintasan Data Statistik */
+      .shortcut-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      @media (min-width: 768px) {
+        .shortcut-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      .shortcut-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 118px;
+        padding: 16px;
+        border-radius: 14px;
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+        transition: transform 0.16s ease;
+      }
+      .shortcut-card:hover {
+        transform: translateY(-2px);
+      }
+      .shortcut-card.purple {
+        background: linear-gradient(135deg, #065f46, #047857);
+      }
+      .shortcut-card.green {
+        background: linear-gradient(135deg, #0f766e, #0d9488);
+      }
+      .shortcut-card.amber {
+        background: linear-gradient(135deg, #b45309, #d97706);
+      }
+      .shortcut-card.blue {
+        background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      }
+      .shortcut-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1.35rem;
+      }
+      .shortcut-arrow {
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.25);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+      }
+
       section {
         background: var(--surface);
         border-radius: 12px;
         padding: 22px;
         margin-bottom: 20px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        border: 1px solid var(--border);
       }
       section h3 {
         margin: 0 0 16px;
-        color: var(--primary-dark);
+        color: var(--primary);
         font-size: 1.2rem;
         border-left: 4px solid var(--accent);
         padding-left: 10px;
@@ -342,7 +467,7 @@
         display: flex;
         flex-direction: column;
         gap: 16px;
-        background: #f9fafb;
+        background: var(--surface-alt);
         border: 1px solid var(--border);
         border-left: 4px solid var(--accent);
         border-radius: 10px;
@@ -358,31 +483,31 @@
         width: 84px;
         height: 84px;
         border-radius: 14px;
-        background: var(--primary);
+        background: #065f46;
         color: #fbbf24;
         display: flex;
         align-items: center;
         justify-content: center;
         font-weight: 800;
-        font-size: 1.35rem;
+        font-size: 1.25rem;
         flex-shrink: 0;
         border: 2px solid var(--accent);
       }
       .sambutan-body p {
         margin: 0 0 10px;
-        color: #374151;
+        color: var(--text);
         font-size: 0.94rem;
       }
       .sambutan-sign {
         margin-top: 8px;
         font-weight: 700;
-        color: var(--primary-dark);
+        color: var(--primary);
         font-size: 0.92rem;
       }
 
       .visi-box {
         background: var(--primary-soft);
-        border: 1px solid #a7f3d0;
+        border: 1px solid rgba(6, 95, 70, 0.25);
         border-left: 4px solid var(--primary);
         padding: 16px;
         border-radius: 10px;
@@ -390,7 +515,7 @@
       }
       .visi-box h4 {
         margin: 0 0 6px;
-        color: var(--primary-dark);
+        color: var(--primary);
         font-size: 0.95rem;
         text-transform: uppercase;
         letter-spacing: 0.5px;
@@ -407,7 +532,7 @@
       }
       .misi-list li {
         margin-bottom: 8px;
-        color: #374151;
+        color: var(--text);
         font-size: 0.94rem;
       }
 
@@ -415,7 +540,7 @@
         margin: 18px 0 10px;
         font-size: 0.95rem;
         font-weight: 700;
-        color: var(--primary-dark);
+        color: var(--primary);
         text-transform: uppercase;
         letter-spacing: 0.4px;
       }
@@ -425,7 +550,7 @@
         margin-bottom: 14px;
       }
       .org-card {
-        background: #fafafa;
+        background: var(--surface-alt);
         border: 1px solid var(--border);
         border-top: 4px solid var(--primary);
         border-radius: 10px;
@@ -434,13 +559,11 @@
         min-width: 200px;
       }
       .org-card.leader {
-        background: #fffbeb;
         border-top-color: var(--accent);
         min-width: 250px;
       }
       .org-card.bpd {
         border-top-color: var(--accent-dark);
-        background: #fefce8;
       }
       .org-role {
         font-size: 0.76rem;
@@ -452,7 +575,7 @@
       .org-name {
         font-size: 0.98rem;
         font-weight: 700;
-        color: var(--primary-dark);
+        color: var(--text);
         margin-top: 4px;
       }
       .org-grid {
@@ -461,10 +584,73 @@
         gap: 12px;
       }
 
+      /* Filter Grafik & Tabel Wilayah */
+      .filter-panel {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      .filter-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      @media (min-width: 700px) {
+        .filter-row.cols-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+        .filter-row.cols-3 {
+          grid-template-columns: 1fr 1.5fr auto;
+          align-items: end;
+        }
+      }
+      .filter-label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        margin-bottom: 6px;
+      }
+      .select-input,
+      .text-input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.92rem;
+      }
+      .seg-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .seg-btn {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        padding: 8px 14px;
+        border-radius: 9px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .seg-btn.active {
+        background: #065f46;
+        color: #ffffff;
+        border-color: #065f46;
+      }
+
       .chart-wrap {
         position: relative;
         min-height: 260px;
-        height: 290px;
+        height: 310px;
         width: 100%;
       }
       .chart-fallback {
@@ -472,7 +658,7 @@
         border: 1px solid var(--border);
         border-radius: 10px;
         padding: 14px;
-        background: #f9fafb;
+        background: var(--surface-alt);
       }
       .chart-fallback-note {
         font-size: 0.8rem;
@@ -491,7 +677,7 @@
       }
       .dusun-bar-track {
         height: 10px;
-        background: #e5e7eb;
+        background: var(--border);
         border-radius: 999px;
         overflow: hidden;
       }
@@ -499,6 +685,140 @@
         height: 100%;
         background: var(--primary);
         border-radius: 999px;
+      }
+
+      /* Tabel Wilayah & Ketua */
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+      table.wilayah-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      table.wilayah-table th,
+      table.wilayah-table td {
+        padding: 12px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+      table.wilayah-table th {
+        background: var(--surface-alt);
+        color: var(--primary);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+      .badge-tingkat {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+
+      /* Akordeon Statistik Lengkap */
+      .accordion-group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      details.acc-card {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface-alt);
+        overflow: hidden;
+      }
+      details.acc-card > summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .acc-badge {
+        background: #065f46;
+        color: #ffffff;
+        font-size: 0.76rem;
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+      .acc-list {
+        list-style: none;
+        margin: 0;
+        padding: 0 16px 14px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 8px;
+      }
+      .acc-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 10px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+      .acc-val {
+        color: var(--primary);
+        font-weight: 800;
+      }
+
+      /* Layanan Mandiri */
+      .mandiri-box {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        background: var(--primary-soft);
+        border: 1px solid rgba(6, 95, 70, 0.25);
+        border-radius: 12px;
+        padding: 18px;
+      }
+      @media (min-width: 768px) {
+        .mandiri-box {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+      .mandiri-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      /* Peta Interaktif */
+      .map-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      @media (min-width: 820px) {
+        .map-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .map-box h4 {
+        margin: 0 0 8px;
+        color: var(--text);
+        font-size: 0.98rem;
+      }
+      .map-canvas {
+        height: 290px;
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        overflow: hidden;
       }
 
       .apbdes-item {
@@ -513,13 +833,13 @@
         font-weight: 600;
       }
       .bar-bg {
-        background: #e5e7eb;
+        background: var(--border);
         border-radius: 999px;
         height: 11px;
         overflow: hidden;
       }
       .bar-fill {
-        background: linear-gradient(90deg, var(--primary), #10b981);
+        background: linear-gradient(90deg, #065f46, #10b981);
         height: 100%;
         border-radius: 999px;
       }
@@ -533,7 +853,7 @@
         border: 1px solid var(--border);
         border-radius: 10px;
         padding: 16px;
-        background: #fafafa;
+        background: var(--surface-alt);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -555,26 +875,35 @@
         margin-bottom: 6px;
       }
       .btn {
-        display: inline-block;
-        background: var(--primary);
-        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        background: #065f46;
+        color: #ffffff;
         border: none;
-        padding: 8px 14px;
+        padding: 9px 14px;
         border-radius: 8px;
         font-size: 0.84rem;
         font-weight: 600;
         cursor: pointer;
+        text-decoration: none;
         align-self: flex-start;
       }
       .btn:hover {
-        background: var(--primary-dark);
+        background: #064e3b;
+      }
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
       }
 
       .modal-backdrop {
         display: none;
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.55);
+        background: rgba(15, 23, 42, 0.55);
         align-items: center;
         justify-content: center;
         padding: 16px;
@@ -584,16 +913,18 @@
         display: flex;
       }
       .modal-box {
-        background: #fff;
+        background: var(--surface);
+        color: var(--text);
         max-width: 440px;
         width: 100%;
         border-radius: 12px;
         padding: 20px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+        border: 1px solid var(--border);
       }
       .modal-box h4 {
         margin: 0 0 10px;
-        color: var(--primary-dark);
+        color: var(--primary);
       }
       .modal-box ul {
         padding-left: 18px;
@@ -604,10 +935,54 @@
         margin-bottom: 6px;
       }
 
+      /* Floating Widgets */
+      .floating-widgets {
+        position: fixed;
+        right: 16px;
+        bottom: 18px;
+        z-index: 150;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+      }
+      .visitor-pill {
+        background: var(--surface);
+        color: var(--primary);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 6px 10px;
+        font-size: 0.72rem;
+        line-height: 1.15;
+        text-align: center;
+        font-weight: 800;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+      }
+      .float-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .float-btn.top-btn {
+        background: #065f46;
+        color: #ffffff;
+        border-color: #065f46;
+      }
+
       footer {
-        background: var(--primary-dark);
+        background: #064e3b;
         color: #d1fae5;
-        padding: 28px 16px;
+        padding: 28px 16px 84px;
         text-align: center;
         font-size: 0.88rem;
       }
@@ -619,7 +994,7 @@
         margin: 14px 0;
       }
       .social-links a {
-        color: #fff;
+        color: #ffffff;
         background: rgba(255, 255, 255, 0.12);
         padding: 7px 16px;
         border-radius: 999px;
@@ -629,6 +1004,84 @@
       }
       .social-links a:hover {
         background: var(--accent-dark);
+      }
+      /* Sembunyikan bullet & rapikan bar navigasi */
+      #navigasi .desa-nav {
+        position: relative;
+        z-index: 60;
+      }
+
+      #navigasi .desa-nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      #navigasi .desa-nav-item {
+        position: relative;
+      }
+
+      #navigasi .desa-nav-link,
+      #navigasi .desa-nav-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #162623;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      #navigasi .desa-nav-link:hover,
+      #navigasi .desa-nav-trigger:hover,
+      #navigasi .desa-nav-item.is-open .desa-nav-trigger {
+        background: rgba(41, 82, 85, 0.12);
+      }
+
+      /* Dropdown tertutup secara default */
+      #navigasi .desa-nav-dropdown {
+        display: none;
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        min-width: 220px;
+        padding: 6px;
+        border-radius: 10px;
+        background: #f0f5f7;
+        border: 1px solid rgba(22, 38, 35, 0.14);
+        box-shadow: 0 12px 26px rgba(22, 38, 35, 0.18);
+        z-index: 300;
+      }
+
+      /* Muncul hanya saat diklik (.is-open) */
+      #navigasi .desa-nav-item.is-open .desa-nav-dropdown {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      #navigasi .desa-nav-sublink {
+        padding: 8px 12px;
+        border-radius: 7px;
+        color: #162623;
+        font-size: 14px;
+        text-decoration: none;
+      }
+
+      #navigasi .desa-nav-sublink:hover,
+      #navigasi .desa-nav-link.is-active,
+      #navigasi .desa-nav-sublink.is-active {
+        background: #295255;
+        color: #f0f5f7;
       }
     </style>
   </head>
@@ -656,17 +1109,19 @@
             <p id="lokasiDesa">KEC. SUKAMAJU, KAB. LUWU UTARA</p>
           </div>
         </a>
+        <div id="navigasi"></div>
 
-        <nav class="nav-desktop" aria-label="Navigasi utama">
+        <!-- <nav class="nav-desktop" aria-label="Navigasi utama">
           <a href="#sambutan">Sambutan</a>
           <a href="#visi-misi">Visi &amp; Misi</a>
           <a href="#struktur">SOTK &amp; BPD</a>
           <a href="#statistik">Data Desa</a>
+          <a href="#peta-desa">Peta</a>
           <a href="#apbdes">APBDes</a>
           <a href="#berita">Berita</a>
           <a href="#kontak">Kontak</a>
           <a href="#layanan" class="nav-cta">Layanan</a>
-        </nav>
+        </nav> -->
 
         <button
           class="menu-btn"
@@ -684,6 +1139,7 @@
         <a href="#visi-misi" onclick="tutupMenu()">Visi &amp; Misi</a>
         <a href="#struktur" onclick="tutupMenu()">SOTK &amp; BPD</a>
         <a href="#statistik" onclick="tutupMenu()">Data Desa</a>
+        <a href="#peta-desa" onclick="tutupMenu()">Peta Wilayah</a>
         <a href="#apbdes" onclick="tutupMenu()">APBDes</a>
         <a href="#berita" onclick="tutupMenu()">Berita</a>
         <a href="#kontak" onclick="tutupMenu()">Kontak</a>
@@ -692,6 +1148,16 @@
         >
       </nav>
     </header>
+
+    <div class="ticker-bar" aria-label="Pengumuman berjalan">
+      <div class="ticker-badge">📢 Info</div>
+      <div class="ticker-track">
+        <div class="ticker-text" id="tickerText">
+          Pemerintah Desa Lampuawa — Pelayanan administrasi buka Senin–Jumat
+          pukul 08.00–13.00 WITA.
+        </div>
+      </div>
+    </div>
 
     <div class="hero">
       <div class="hero-inner">
@@ -714,8 +1180,8 @@
           <a href="#statistik" class="btn-hero btn-primary-amber"
             >📊 Lihat Data Desa</a
           >
-          <a href="#layanan" class="btn-hero btn-outline-light"
-            >📄 Ajukan Layanan</a
+          <a href="#layanan-mandiri" class="btn-hero btn-outline-light"
+            >📄 Layanan Mandiri</a
           >
         </div>
       </div>
@@ -741,6 +1207,38 @@
         </div>
       </div>
 
+      <!-- 4 Kartu Pintasan Warna-Warni -->
+      <div class="shortcut-grid">
+        <a href="data-wilayah.html" class="shortcut-card purple">
+          <div class="shortcut-top">
+            <span>📍</span>
+            <span class="shortcut-arrow">→</span>
+          </div>
+          <div>Data Wilayah</div>
+        </a>
+        <a href="#demografi-lengkap" class="shortcut-card green">
+          <div class="shortcut-top">
+            <span>🎓</span>
+            <span class="shortcut-arrow">→</span>
+          </div>
+          <div>Data Pendidikan</div>
+        </a>
+        <a href="#demografi-lengkap" class="shortcut-card amber">
+          <div class="shortcut-top">
+            <span>💼</span>
+            <span class="shortcut-arrow">→</span>
+          </div>
+          <div>Data Pekerjaan</div>
+        </a>
+        <a href="#demografi-lengkap" class="shortcut-card blue">
+          <div class="shortcut-top">
+            <span>👤</span>
+            <span class="shortcut-arrow">→</span>
+          </div>
+          <div>Data Usia</div>
+        </a>
+      </div>
+
       <section id="sambutan">
         <h3>Sambutan Kepala Desa</h3>
         <div class="sambutan-box">
@@ -753,7 +1251,7 @@
         </div>
       </section>
 
-      <section id="visi-misi">
+      <!-- <section id="visi-misi">
         <h3>Visi &amp; Misi Desa</h3>
         <div class="visi-box">
           <h4>Visi</h4>
@@ -762,7 +1260,7 @@
         <h4
           style="
             margin: 0 0 8px;
-            color: var(--primary-dark);
+            color: var(--primary);
             font-size: 0.95rem;
             text-transform: uppercase;
             letter-spacing: 0.4px;
@@ -771,7 +1269,7 @@
           Misi
         </h4>
         <ol class="misi-list" id="misiList"></ol>
-      </section>
+      </section> -->
 
       <section id="struktur">
         <h3>Struktur Organisasi dan Tata Kerja (SOTK) &amp; BPD</h3>
@@ -785,12 +1283,107 @@
         <div class="org-grid" id="orgBPD"></div>
       </section>
 
-      <section>
-        <h3>Grafik Jumlah Penduduk per Dusun (6 Dusun)</h3>
+      <!-- Grafik Interaktif Multi-Filter -->
+      <section id="grafik-wilayah">
+        <h3>Grafik Jumlah &amp; Persentase Penduduk Berdasarkan Wilayah</h3>
+        <div class="filter-panel">
+          <div class="filter-row cols-2">
+            <div>
+              <label class="filter-label" for="filterTingkat">Tingkat</label>
+              <select class="select-input" id="filterTingkat">
+                <option value="dusun">Dusun (6 Dusun)</option>
+                <option value="rt">RT / Wilayah</option>
+              </select>
+            </div>
+            <div>
+              <span class="filter-label">Jenis Data</span>
+              <div class="seg-group" id="dataSegGroup">
+                <button
+                  type="button"
+                  class="seg-btn active"
+                  data-field="penduduk"
+                >
+                  Penduduk
+                </button>
+                <button type="button" class="seg-btn" data-field="kk">
+                  KK
+                </button>
+                <button type="button" class="seg-btn" data-field="laki">
+                  Laki-laki
+                </button>
+                <button type="button" class="seg-btn" data-field="perempuan">
+                  Perempuan
+                </button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="filter-label">Bentuk Grafik</span>
+            <div class="seg-group" id="chartTypeGroup">
+              <button type="button" class="seg-btn active" data-type="bar">
+                Batang
+              </button>
+              <button type="button" class="seg-btn" data-type="doughnut">
+                Pie / Donut
+              </button>
+              <button type="button" class="seg-btn" data-type="line">
+                Garis
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div class="chart-wrap" id="chartWrap">
           <canvas id="grafikDusun"></canvas>
         </div>
         <div class="chart-fallback" id="grafikFallback" hidden></div>
+      </section>
+
+      <!-- Akordeon Statistik Demografi, Keluarga, Bantuan & Lainnya -->
+      <section id="demografi-lengkap">
+        <h3>Statistik Demografi, Keluarga &amp; Bantuan</h3>
+        <div class="accordion-group" id="accordionStatistik"></div>
+      </section>
+
+      <!-- Layanan Mandiri -->
+      <section id="layanan-mandiri">
+        <div class="mandiri-box">
+          <div>
+            <h3 style="margin: 0 0 6px; border: none; padding: 0">
+              Layanan Mandiri
+            </h3>
+            <p style="margin: 0; color: var(--muted); font-size: 0.92rem">
+              Akses persyaratan administrasi surat dan konfirmasi pengajuan desa
+              dengan lebih cepat, mudah, dan transparan.
+            </p>
+          </div>
+          <div class="mandiri-actions">
+            <a href="#layanan" class="btn">📄 Cek Syarat Surat</a>
+            <a
+              id="btnWaMandiri"
+              href="https://wa.me/6285824922978?s=t"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+              >💬 Ajukan via WhatsApp</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Peta Interaktif Lokasi Kantor Desa & Wilayah Desa -->
+      <section id="peta-desa">
+        <h3>Lokasi Kantor Desa &amp; Wilayah Desa</h3>
+        <div class="map-grid">
+          <div class="map-box">
+            <h4>Lokasi Kantor Desa</h4>
+            <div id="mapKantor" class="map-canvas"></div>
+          </div>
+          <div class="map-box">
+            <h4>Wilayah Desa (Batas Perkiraan)</h4>
+            <div id="mapWilayah" class="map-canvas"></div>
+          </div>
+        </div>
       </section>
 
       <section id="apbdes">
@@ -813,7 +1406,7 @@
       <div id="footerAlamat">
         Kantor Desa Lampuawa, Kec. Sukamaju, Kab. Luwu Utara, Sulawesi Selatan
       </div>
-      <div id="footerJam">Jam Layanan: Senin–Jumat, 08.00–15.00 WITA</div>
+      <div id="footerJam">Jam Layanan: Senin–Jumat, 08.00–13.00 WITA</div>
       <div class="social-links" id="socialLinks"></div>
       <div style="margin-top: 10px; font-size: 0.78rem; color: #a7f3d0">
         &copy; <span id="tahunFooter">2026</span> Pemerintah Desa Lampuawa
@@ -828,6 +1421,31 @@
       </div>
     </div>
 
+    <div class="floating-widgets" aria-label="Pintasan cepat">
+      <div class="visitor-pill" id="visitorPill">
+        <span id="visitorCount">0</span><br />
+        <span>Hari Ini</span>
+      </div>
+      <button
+        type="button"
+        class="float-btn"
+        id="themeToggleBtn"
+        title="Ganti Mode Gelap / Terang"
+        aria-label="Ganti Mode Gelap atau Terang"
+      >
+        🌙
+      </button>
+      <button
+        type="button"
+        class="float-btn top-btn"
+        id="scrollTopBtn"
+        title="Kembali ke atas"
+        aria-label="Kembali ke atas"
+      >
+        ↑
+      </button>
+    </div>
+
     <script>
       const DATA_DESA = {
         namaHeader: "DESA LAMPUAWA",
@@ -836,6 +1454,9 @@
         badgeHero: "Portal Resmi Informasi & Layanan Publik",
         deskripsiHero:
           "Mewujudkan tata kelola pemerintahan desa yang transparan, akuntabel, dan inovatif untuk pelayanan masyarakat yang lebih cepat, mudah, dan sejahtera di Kecamatan Sukamaju, Kabupaten Luwu Utara.",
+        pengumumanBerjalan:
+          "Pemerintah Desa Lampuawa — Pemutakhiran data Prodeskel & 623 KK berjalan • Jam layanan Senin–Jumat 08.00–13.00 WITA • Silakan hubungi kontak resmi desa untuk pengajuan surat.",
+        pengunjungHariIni: 222,
         tahun: "2026",
         alamatKantor:
           "Kantor Desa Lampuawa, Kec. Sukamaju, Kab. Luwu Utara, Sulawesi Selatan",
@@ -854,14 +1475,14 @@
         dusun: 6,
         totalApbdes: "Rp 847,5 Jt",
 
-        visi: "Mewujudkan Desa Lampuawa Yang Jujur, Adil, Sejahtera, Berbudaya dan Berahlak Mulia",
-        misi: [
-          "Meningkatkan kualitas pelayanan publik yang cepat, ramah, dan transparan bagi seluruh masyarakat.",
-          "Mewujudkan pemerintahan desa yang jujur dan berwibawa dengan pengambilan keputusan yang cepat dan tepat",
-          "Mengedepankan musyawarah mufakat dalam kehidupan sehari-hari",
-          "Meningkatkan kualitas sumber daya manusia melalui pendidikan, kesehatan, dan kegiatan kepemudaan.",
-          "Meningkatkan kehidupan desa secara dinamis dalam segi keagamaan dan kebudayaan",
-        ],
+        // visi: "Mewujudkan Desa Lampuawa Yang Jujur, Adil, Sejahtera, Berbudaya dan Berahlak Mulia",
+        // misi: [
+        //   "Meningkatkan kualitas pelayanan publik yang cepat, ramah, dan transparan bagi seluruh masyarakat.",
+        //   "Mewujudkan pemerintahan desa yang jujur dan berwibawa dengan pengambilan keputusan yang cepat dan tepat",
+        //   "Mengedepankan musyawarah mufakat dalam kehidupan sehari-hari",
+        //   "Meningkatkan kualitas sumber daya manusia melalui pendidikan, kesehatan, dan kegiatan kepemudaan.",
+        //   "Meningkatkan kehidupan desa secara dinamis dalam segi keagamaan dan kebudayaan",
+        // ],
 
         strukturPimpinan: { jabatan: "Kepala Desa", nama: "Haeruddin" },
         strukturPerangkat: [
@@ -900,6 +1521,162 @@
           "Salassa",
         ],
         jumlahPerDusun: [517, 572, 318, 396, 86, 161],
+        kkPerDusun: [158, 174, 97, 120, 26, 48],
+        lakiPerDusun: [256, 285, 160, 198, 44, 81],
+        perempuanPerDusun: [261, 287, 158, 198, 42, 80],
+
+        wilayahRT: [
+          {
+            wilayah: "Dusun Lampuawa",
+            tingkat: "Dusun",
+            ketua: "Kadus: Yuliani",
+            penduduk: 517,
+            kk: 158,
+            laki: 256,
+            perempuan: 261,
+          },
+          {
+            wilayah: "Dusun Pongko",
+            tingkat: "Dusun",
+            ketua: "Kadus: Nahjaramil",
+            penduduk: 572,
+            kk: 174,
+            laki: 285,
+            perempuan: 287,
+          },
+          {
+            wilayah: "Dusun Salumasapi",
+            tingkat: "Dusun",
+            ketua: "Kadus: Arwin Arif",
+            penduduk: 318,
+            kk: 97,
+            laki: 160,
+            perempuan: 158,
+          },
+          {
+            wilayah: "Dusun Pongkase",
+            tingkat: "Dusun",
+            ketua: "Kadus: Subair",
+            penduduk: 396,
+            kk: 120,
+            laki: 198,
+            perempuan: 198,
+          },
+          {
+            wilayah: "Dusun Todengen",
+            tingkat: "Dusun",
+            ketua: "Kadus: Rusman",
+            penduduk: 86,
+            kk: 26,
+            laki: 44,
+            perempuan: 42,
+          },
+          {
+            wilayah: "Dusun Salassa",
+            tingkat: "Dusun",
+            ketua: "Kadus: Muh. Rezha H.",
+            penduduk: 161,
+            kk: 48,
+            laki: 81,
+            perempuan: 80,
+          },
+          {
+            wilayah: "RT 01 / Lampuawa",
+            tingkat: "RT",
+            ketua: "Perlu pemutakhiran",
+            penduduk: 260,
+            kk: 80,
+            laki: 128,
+            perempuan: 132,
+          },
+          {
+            wilayah: "RT 01 / Pongko",
+            tingkat: "RT",
+            ketua: "Perlu pemutakhiran",
+            penduduk: 290,
+            kk: 88,
+            laki: 145,
+            perempuan: 145,
+          },
+        ],
+
+        statistikKategori: [
+          {
+            judul: "Penduduk",
+            subjudul: "Statistik demografi penduduk",
+            open: true,
+            items: [
+              { label: "Rentang Umur", nilai: "623 KK" },
+              { label: "Kategori Umur", nilai: "2.050 Jiwa" },
+              { label: "Pendidikan Dalam KK", nilai: "Rekap Prodeskel" },
+              { label: "Pendidikan Sedang Ditempuh", nilai: "Rekap Prodeskel" },
+              { label: "Pekerjaan", nilai: "Tani / Jasa / ASN" },
+              { label: "Status Perkawinan", nilai: "Rekap Prodeskel" },
+              { label: "Agama", nilai: "Rekap Prodeskel" },
+              { label: "Jenis Kelamin", nilai: "L / P" },
+              { label: "Hubungan Dalam KK", nilai: "Rekap Prodeskel" },
+              { label: "Warga Negara", nilai: "WNI" },
+              { label: "Status Penduduk", nilai: "Tetap / Sementara" },
+              { label: "Golongan Darah", nilai: "Rekap Prodeskel" },
+              { label: "Penyandang Disabilitas", nilai: "Rekap Prodeskel" },
+              { label: "Penyakit Menahun", nilai: "Rekap Prodeskel" },
+              { label: "Suku / Etnis", nilai: "Luwu / Bugis / Dll." },
+              {
+                label: "Status Kepersertaan Asuransi Kesehatan",
+                nilai: "BPJS / KIS",
+              },
+              { label: "Kepemilikan KIA", nilai: "Rekap Prodeskel" },
+              { label: "Kepemilikan Akta Kematian", nilai: "Rekap Prodeskel" },
+            ],
+          },
+          {
+            judul: "Keluarga",
+            subjudul: "Statistik keluarga dan rumah tangga",
+            open: false,
+            items: [
+              { label: "Kepala Keluarga Terdata", nilai: "623 KK" },
+              { label: "Kelas Sosial", nilai: "Pemutakhiran" },
+            ],
+          },
+          {
+            judul: "Bantuan",
+            subjudul: "Program dan penerima bantuan",
+            open: false,
+            items: [
+              { label: "Penerima Bantuan Penduduk", nilai: "Verifikasi" },
+              { label: "Penerima Bantuan Keluarga", nilai: "Verifikasi" },
+              { label: "Bedah Rumah", nilai: "Verifikasi" },
+              { label: "BLT Desa", nilai: "Verifikasi" },
+              { label: "BPNT", nilai: "Verifikasi" },
+              { label: "PKH", nilai: "Verifikasi" },
+            ],
+          },
+          {
+            judul: "Lainnya",
+            subjudul: "DPT dan populasi per wilayah",
+            open: false,
+            items: [
+              { label: "Calon Pemilih", nilai: "Rekap KPU/Desa" },
+              { label: "Populasi Per Wilayah", nilai: "6 Dusun" },
+            ],
+          },
+        ],
+
+        peta: {
+          lat: -2.57045,
+          lng: 120.408856,
+          zoom: 14,
+          polygon: [
+            [-2.480569, 120.464417],
+            [-2.5004667, 120.4730031],
+            [-2.5733624, 120.4166821],
+            [-2.5707683, 120.4132961],
+            [-2.5940245, 120.3930947],
+            [-2.5895351, 120.3899163],
+            [-2.5632592, 120.4027755],
+            [-2.5371008, 120.4137772],
+          ],
+        },
 
         apbdes: [
           {
@@ -1044,6 +1821,8 @@
 
       setText("namaDesa", DATA_DESA.namaHeader);
       setText("lokasiDesa", DATA_DESA.lokasiHeader);
+      setText("tickerText", DATA_DESA.pengumumanBerjalan);
+      setText("visitorCount", DATA_DESA.pengunjungHariIni);
       setText("badgeTeks", DATA_DESA.badgeHero);
       setText("heroNama", DATA_DESA.namaHero);
       setText("heroSubjudul", DATA_DESA.deskripsiHero);
@@ -1121,87 +1900,307 @@
         }
       });
 
-      function renderFallbackDusun(reason) {
+      // State Grafik Multi-Filter
+      let chartState = {
+        tingkat: "dusun",
+        field: "penduduk",
+        type: "bar",
+      };
+      let chartInstance = null;
+
+      function getChartSeries() {
+        if (chartState.tingkat === "rt") {
+          const rows = DATA_DESA.wilayahRT.filter((r) => r.tingkat === "RT");
+          return {
+            labels: rows.map((r) => r.wilayah),
+            values: rows.map((r) => Number(r[chartState.field] || 0)),
+          };
+        }
+        const mapField = {
+          penduduk: DATA_DESA.jumlahPerDusun,
+          kk: DATA_DESA.kkPerDusun,
+          laki: DATA_DESA.lakiPerDusun,
+          perempuan: DATA_DESA.perempuanPerDusun,
+        };
+        return {
+          labels: DATA_DESA.namaDusun,
+          values: (mapField[chartState.field] || DATA_DESA.jumlahPerDusun).map(
+            (n) => Number(n || 0),
+          ),
+        };
+      }
+
+      function renderFallbackChart(labels, values, reason) {
         const wrap = document.getElementById("chartWrap");
         const fallback = document.getElementById("grafikFallback");
         if (wrap) wrap.style.display = "none";
         if (!fallback) return;
 
-        const maxVal = Math.max(...DATA_DESA.jumlahPerDusun, 1);
-        const rows = DATA_DESA.namaDusun
+        const maxVal = Math.max(...values, 1);
+        const total = values.reduce((a, b) => a + b, 0) || 1;
+        const rows = labels
           .map((nama, i) => {
-            const val = Number(DATA_DESA.jumlahPerDusun[i] || 0);
-            const pct = Math.round((val / maxVal) * 100);
+            const val = values[i] || 0;
+            const pctBar = Math.round((val / maxVal) * 100);
+            const pctShare = ((val / total) * 100).toFixed(1);
             return `
               <div class="dusun-bar-row">
                 <div class="dusun-bar-meta">
                   <span>${nama}</span>
-                  <span>${val.toLocaleString("id-ID")} jiwa</span>
+                  <span>${val.toLocaleString("id-ID")} (${pctShare}%)</span>
                 </div>
                 <div class="dusun-bar-track">
-                  <div class="dusun-bar-fill" style="width:${pct}%"></div>
+                  <div class="dusun-bar-fill" style="width:${pctBar}%"></div>
                 </div>
               </div>`;
           })
           .join("");
 
-        fallback.innerHTML = `
-          <div class="chart-fallback-note">${reason}</div>
-          ${rows}`;
+        fallback.innerHTML = `<div class="chart-fallback-note">${reason}</div>${rows}`;
         fallback.hidden = false;
       }
 
-      let chartInstance = null;
       function initChartDusun() {
+        const { labels, values } = getChartSeries();
         const canvas = document.getElementById("grafikDusun");
         if (!canvas || typeof Chart === "undefined") {
-          renderFallbackDusun(
-            "Menampilkan ringkasan data per dusun (pustaka grafik tidak termuat di jaringan ini).",
+          renderFallbackChart(
+            labels,
+            values,
+            "Menampilkan ringkasan data (pustaka grafik tidak termuat).",
           );
           return;
         }
-        if (chartInstance) return;
+        const wrap = document.getElementById("chartWrap");
+        const fallback = document.getElementById("grafikFallback");
+        if (wrap) wrap.style.display = "block";
+        if (fallback) fallback.hidden = true;
+
+        if (chartInstance) {
+          chartInstance.destroy();
+          chartInstance = null;
+        }
+
+        const palette = [
+          "#065f46",
+          "#0284c7",
+          "#d97706",
+          "#7c3aed",
+          "#0d9488",
+          "#dc2626",
+        ];
+
         try {
           const ctx = canvas.getContext("2d");
           chartInstance = new Chart(ctx, {
-            type: "bar",
+            type: chartState.type,
             data: {
-              labels: DATA_DESA.namaDusun,
+              labels,
               datasets: [
                 {
-                  label: "Jumlah Penduduk (Jiwa)",
-                  data: DATA_DESA.jumlahPerDusun,
-                  backgroundColor: "#065f46",
-                  borderRadius: 6,
+                  label: `Data ${chartState.field.toUpperCase()}`,
+                  data: values,
+                  backgroundColor:
+                    chartState.type === "line" ? "#065f46" : palette,
+                  borderColor: "#065f46",
+                  borderRadius: chartState.type === "bar" ? 6 : 0,
+                  tension: 0.35,
+                  fill: false,
                 },
               ],
             },
             options: {
               responsive: true,
               maintainAspectRatio: false,
-              plugins: { legend: { display: false } },
-              scales: { y: { beginAtZero: true } },
+              plugins: {
+                legend: {
+                  display: chartState.type === "doughnut",
+                  position: "bottom",
+                },
+              },
+              scales:
+                chartState.type === "doughnut"
+                  ? {}
+                  : { y: { beginAtZero: true } },
             },
           });
         } catch {
-          renderFallbackDusun(
-            "Menampilkan ringkasan data per dusun (grafik canvas gagal dirender di perangkat ini).",
+          renderFallbackChart(
+            labels,
+            values,
+            "Grafik canvas gagal dirender di perangkat ini.",
           );
         }
       }
+
+      document
+        .getElementById("filterTingkat")
+        ?.addEventListener("change", (e) => {
+          chartState.tingkat = e.target.value;
+          initChartDusun();
+        });
+
+      document.querySelectorAll("#dataSegGroup .seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll("#dataSegGroup .seg-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          chartState.field = btn.dataset.field;
+          initChartDusun();
+        });
+      });
+
+      document.querySelectorAll("#chartTypeGroup .seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll("#chartTypeGroup .seg-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          chartState.type = btn.dataset.type;
+          initChartDusun();
+        });
+      });
 
       if (typeof Chart === "undefined") {
         const backupScript = document.createElement("script");
         backupScript.src = "https://unpkg.com/chart.js@4.4.1/dist/chart.umd.js";
         backupScript.onload = initChartDusun;
-        backupScript.onerror = () =>
-          renderFallbackDusun(
-            "Mode offline/hemat data: grafik batang ditampilkan dalam format ringkas.",
+        backupScript.onerror = () => {
+          const { labels, values } = getChartSeries();
+          renderFallbackChart(
+            labels,
+            values,
+            "Mode offline/hemat data: ditampilkan dalam format ringkas.",
           );
+        };
         document.head.appendChild(backupScript);
       } else {
         initChartDusun();
       }
+
+      // Render Tabel Wilayah & Ketua
+      function renderWilayahTable() {
+        const tbody = document.getElementById("wilayahTableBody");
+        if (!tbody) return;
+        const tingkat =
+          document.getElementById("wilayahTingkat")?.value || "all";
+        const q = (document.getElementById("wilayahCari")?.value || "")
+          .trim()
+          .toLowerCase();
+
+        const filtered = DATA_DESA.wilayahRT.filter((row) => {
+          const matchTingkat = tingkat === "all" || row.tingkat === tingkat;
+          const matchQ =
+            !q ||
+            row.wilayah.toLowerCase().includes(q) ||
+            row.ketua.toLowerCase().includes(q);
+          return matchTingkat && matchQ;
+        });
+
+        if (!filtered.length) {
+          tbody.innerHTML =
+            '<tr><td colspan="5" style="text-align:center;color:var(--muted);">Tidak ada data wilayah yang cocok.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map(
+            (row, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${row.wilayah}</strong></td>
+            <td><span class="badge-tingkat">${row.tingkat}</span></td>
+            <td>${row.ketua}</td>
+            <td>${Number(row.penduduk || 0).toLocaleString("id-ID")} jiwa</td>
+          </tr>`,
+          )
+          .join("");
+      }
+
+      document
+        .getElementById("wilayahTingkat")
+        ?.addEventListener("change", renderWilayahTable);
+      document
+        .getElementById("wilayahCari")
+        ?.addEventListener("input", renderWilayahTable);
+      document
+        .getElementById("resetWilayahBtn")
+        ?.addEventListener("click", () => {
+          document.getElementById("wilayahTingkat").value = "all";
+          document.getElementById("wilayahCari").value = "";
+          renderWilayahTable();
+        });
+      renderWilayahTable();
+
+      // Render Akordeon Statistik Lengkap
+      const accordionContainer = document.getElementById("accordionStatistik");
+      if (accordionContainer) {
+        accordionContainer.innerHTML = DATA_DESA.statistikKategori
+          .map(
+            (kat) => `
+          <details class="acc-card" ${kat.open ? "open" : ""}>
+            <summary>
+              <div>
+                <span>${kat.judul}</span>
+                <div style="font-size:0.78rem;color:var(--muted);font-weight:500;">${kat.subjudul}</div>
+              </div>
+              <span class="acc-badge">${kat.items.length}</span>
+            </summary>
+            <ul class="acc-list">
+              ${kat.items
+                .map(
+                  (it) => `
+                <li class="acc-item">
+                  <span>${it.label}</span>
+                  <span class="acc-val">${it.nilai}</span>
+                </li>`,
+                )
+                .join("")}
+            </ul>
+          </details>`,
+          )
+          .join("");
+      }
+
+      // Render Peta Leaflet
+      function initMaps() {
+        if (typeof L === "undefined") return;
+        const { lat, lng, zoom, polygon } = DATA_DESA.peta;
+        const satelliteUrl =
+          "https://server.arcgisonline.com/arcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+        const attribution = "Tile &copy; Esri";
+
+        try {
+          const mapKantor = L.map("mapKantor").setView(
+            [-2.56733, 120.409813],
+            zoom,
+          );
+          L.tileLayer(satelliteUrl, { attribution, maxZoom: 18 }).addTo(
+            mapKantor,
+          );
+          L.marker([-2.56733, 120.409813])
+            .addTo(mapKantor)
+            .bindPopup("Kantor Desa Lampuawa")
+            .openPopup();
+
+          const mapWilayah = L.map("mapWilayah").setView(
+            [-2.57045, 120.408856],
+            zoom - 1,
+          );
+          L.tileLayer(satelliteUrl, { attribution, maxZoom: 18 }).addTo(
+            mapWilayah,
+          );
+          L.polygon(polygon, {
+            color: "#dc2626",
+            fillColor: "#7c3aed",
+            fillOpacity: 0.25,
+          }).addTo(mapWilayah);
+        } catch {
+          // Abaikan jika gagal memuat tile di jaringan terbatas
+        }
+      }
+      window.addEventListener("DOMContentLoaded", initMaps);
 
       const apbdesList = document.getElementById("apbdesList");
       if (apbdesList) {
@@ -1279,6 +2278,45 @@
       function tutupModal() {
         modalBackdrop.classList.remove("open");
       }
+
+      // Smooth scroll konsisten untuk semua tautan anchor (#id)
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const rawHref = link.getAttribute("href");
+          if (!rawHref || rawHref === "#") return;
+          const target = document.getElementById(rawHref.slice(1));
+          if (!target) return;
+          e.preventDefault();
+          const headerOffset =
+            document.querySelector("header")?.offsetHeight || 76;
+          const top =
+            target.getBoundingClientRect().top +
+            window.scrollY -
+            headerOffset -
+            10;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          history.replaceState(null, "", rawHref);
+        });
+      });
+
+      // Mode Gelap & Kembali ke Atas
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const savedTheme = localStorage.getItem("lampuawa_theme");
+      if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+        themeBtn.textContent = "☀️";
+      }
+      themeBtn.addEventListener("click", () => {
+        const dark = document.body.classList.toggle("dark-mode");
+        localStorage.setItem("lampuawa_theme", dark ? "dark" : "light");
+        themeBtn.textContent = dark ? "☀️" : "🌙";
+      });
+
+      document.getElementById("scrollTopBtn").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     </script>
+    <script src="data-navigasi.js"></script>
+    <script src="navigasi.js"></script>
   </body>
 </html>

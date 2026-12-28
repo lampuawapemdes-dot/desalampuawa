@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Wilayah &amp; Ketua — Desa Lampuawa</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: #f8fafc;
+        color: #1e293b;
+      }
+      header {
+        background: linear-gradient(160deg, #064e3b, #065f46);
+        color: #f8fafc;
+        padding: 14px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 2px solid #d97706;
+      }
+      header a {
+        color: #fbbf24;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(251, 191, 36, 0.4);
+        padding: 6px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.88rem;
+        transition: background-color 0.15s ease;
+      }
+      header a:hover {
+        background: #d97706;
+        color: #ffffff;
+        border-color: #d97706;
+      }
+      main {
+        max-width: 1040px;
+        margin: 20px auto 40px;
+        padding: 0 16px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 16px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      select,
+      input {
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        color: #1e293b;
+        font-size: 0.92rem;
+      }
+      select:focus,
+      input:focus {
+        outline: 2px solid #d97706;
+        border-color: #065f46;
+      }
+      .chart-box {
+        height: 290px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #e2e8f0;
+        text-align: left;
+      }
+      th {
+        background: #f1f5f9;
+        color: #065f46;
+      }
+      tbody tr:hover {
+        background: #f8fafc;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div><strong>Data Wilayah &amp; Ketua</strong> — Desa Lampuawa</div>
+      <a href="index.html">← Beranda</a>
+    </header>
+    <main>
+      <div class="card">
+        <div class="controls">
+          <select id="tingkatFilter">
+            <option value="all">Semua Tingkat</option>
+            <option value="Dusun">Dusun</option>
+            <option value="RT">RT</option>
+          </select>
+          <input
+            id="cariInput"
+            type="text"
+            placeholder="Cari dusun, RT, atau ketua..."
+          />
+        </div>
+        <div class="chart-box"><canvas id="chartWilayah"></canvas></div>
+      </div>
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Wilayah</th>
+              <th>Tingkat</th>
+              <th>Ketua / Penanggung Jawab</th>
+              <th>Penduduk</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyWilayah"></tbody>
+        </table>
+      </div>
+    </main>
+    <script>
+      const WILAYAH_LAMPUAWA = [
+        {
+          wilayah: "Dusun Lampuawa",
+          tingkat: "Dusun",
+          ketua: "Kadus: Yuliani",
+          penduduk: 517,
+        },
+        {
+          wilayah: "Dusun Pongko",
+          tingkat: "Dusun",
+          ketua: "Kadus: Nahjaramil",
+          penduduk: 572,
+        },
+        {
+          wilayah: "Dusun Salumasapi",
+          tingkat: "Dusun",
+          ketua: "Kadus: Arwin Arif",
+          penduduk: 318,
+        },
+        {
+          wilayah: "Dusun Pongkase",
+          tingkat: "Dusun",
+          ketua: "Kadus: Subair",
+          penduduk: 396,
+        },
+        {
+          wilayah: "Dusun Todengen",
+          tingkat: "Dusun",
+          ketua: "Kadus: Rusman",
+          penduduk: 86,
+        },
+        {
+          wilayah: "Dusun Salassa",
+          tingkat: "Dusun",
+          ketua: "Kadus: Muh. Rezha H.",
+          penduduk: 161,
+        },
+        {
+          wilayah: "RT 01 / Lampuawa",
+          tingkat: "RT",
+          ketua: "Daud",
+          penduduk: 517,
+        },
+        {
+          wilayah: "RT 02 / Pongko",
+          tingkat: "RT",
+          ketua: "Usman",
+          penduduk: 572,
+        },
+        {
+          wilayah: "RT 03 / Salumasapi",
+          tingkat: "RT",
+          ketua: "Hengki",
+          penduduk: 318,
+        },
+        {
+          wilayah: "RT 04 / Pongkase",
+          tingkat: "RT",
+          ketua: "Salong",
+          penduduk: 396,
+        },
+        {
+          wilayah: "RT 05 / Todengen",
+          tingkat: "RT",
+          ketua: "Warto",
+          penduduk: 86,
+        },
+        {
+          wilayah: "RT 06 / Salassa",
+          tingkat: "RT",
+          ketua: "Deddi",
+          penduduk: 161,
+        },
+      ];
+
+      let chart;
+      function render() {
+        const tingkat = document.getElementById("tingkatFilter").value;
+        const q = document
+          .getElementById("cariInput")
+          .value.trim()
+          .toLowerCase();
+        const rows = WILAYAH_LAMPUAWA.filter(
+          (r) =>
+            (tingkat === "all" || r.tingkat === tingkat) &&
+            (!q ||
+              r.wilayah.toLowerCase().includes(q) ||
+              r.ketua.toLowerCase().includes(q)),
+        );
+
+        document.getElementById("tbodyWilayah").innerHTML = rows
+          .map(
+            (r, i) =>
+              `<tr><td>${i + 1}</td><td><strong>${r.wilayah}</strong></td><td>${r.tingkat}</td><td>${r.ketua}</td><td>${r.penduduk.toLocaleString("id-ID")} jiwa</td></tr>`,
+          )
+          .join("");
+
+        if (chart) chart.destroy();
+        chart = new Chart(document.getElementById("chartWilayah"), {
+          type: "bar",
+          data: {
+            labels: rows.map((r) => r.wilayah),
+            datasets: [
+              {
+                label: "Penduduk",
+                data: rows.map((r) => r.penduduk),
+                backgroundColor: "#065f46",
+                hoverBackgroundColor: "#d97706",
+                borderRadius: 6,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                labels: { color: "#1e293b" },
+              },
+            },
+            scales: {
+              x: {
+                ticks: { color: "#1e293b" },
+                grid: { color: "#f1f5f9" },
+              },
+              y: {
+                beginAtZero: true,
+                ticks: { color: "#1e293b" },
+                grid: { color: "#e2e8f0" },
+              },
+            },
+          },
+        });
+      }
+
+      document
+        .getElementById("tingkatFilter")
+        .addEventListener("change", render);
+      document.getElementById("cariInput").addEventListener("input", render);
+      render();
+    </script>
+  </body>
+</html>
