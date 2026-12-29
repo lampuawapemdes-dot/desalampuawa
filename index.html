@@ -1085,6 +1085,38 @@
         background: #295255;
         color: #f0f5f7;
       }
+      /* Sembunyikan tombol close secara default */
+.nav-close,
+.mobile-close-btn {
+  display: none;
+}
+
+/* Desktop */
+.nav-toggle,
+.hamburger-btn {
+  display: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav-toggle,
+  .hamburger-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+  }
+
+  .nav-links,
+  .desktop-nav {
+    display: none;
+  }
+
+  .nav-drawer.is-open .nav-close,
+  .nav-drawer.is-open .mobile-close-btn {
+    display: inline-flex;
+  }
+}
 @media (max-width: 768px) {
   header {
     position: sticky !important;
