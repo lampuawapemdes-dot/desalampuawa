@@ -7,133 +7,262 @@
     <title>Data Wilayah &amp; Ketua — Desa Lampuawa</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
+      :root {
+        --bg: #f0f5f7;
+        --surface: #ffffff;
+        --surface-soft: #e6eef0;
+        --ink: #162623;
+        --muted: #577877;
+        --primary: #295255;
+        --primary-dark: #162623;
+        --accent: #577877;
+        --border: #cbd5d6;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
       body {
         margin: 0;
+        padding: 0;
+        max-width: 100%;
+        overflow-x: hidden;
         font-family:
           system-ui,
           -apple-system,
+          "Segoe UI",
+          Roboto,
           sans-serif;
-        background: #f8fafc;
-        color: #1e293b;
+        background: var(--bg);
+        color: var(--ink);
       }
+
       header {
-        background: linear-gradient(160deg, #064e3b, #065f46);
-        color: #f8fafc;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--primary)
+        );
+        color: #f0f5f7;
         padding: 14px 18px;
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 12px;
-        border-bottom: 2px solid #d97706;
+        border-bottom: 2px solid var(--accent);
       }
+
+      .header-title {
+        min-width: 0;
+        font-size: 0.98rem;
+        line-height: 1.3;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
       header a {
-        color: #fbbf24;
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(251, 191, 36, 0.4);
+        flex-shrink: 0;
+        color: #f0f5f7;
+        background: rgba(240, 245, 247, 0.12);
+        border: 1px solid rgba(240, 245, 247, 0.35);
         padding: 6px 12px;
         border-radius: 8px;
         text-decoration: none;
-        font-weight: 700;
-        font-size: 0.88rem;
-        transition: background-color 0.15s ease;
+        font-weight: 600;
+        font-size: 0.86rem;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease;
       }
+
       header a:hover {
-        background: #d97706;
-        color: #ffffff;
-        border-color: #d97706;
+        background: #f0f5f7;
+        color: var(--primary-dark);
       }
+
       main {
+        width: 100%;
         max-width: 1040px;
         margin: 20px auto 40px;
-        padding: 0 16px;
+        padding: 0 14px;
       }
+
       .card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        width: 100%;
+        min-width: 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
         border-radius: 12px;
-        padding: 18px;
+        padding: 16px;
         margin-bottom: 16px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 2px 8px rgba(22, 38, 35, 0.05);
       }
+
       .controls {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
         margin-bottom: 14px;
       }
+
       select,
       input {
+        min-width: 0;
         padding: 9px 12px;
         border-radius: 8px;
-        border: 1px solid #e2e8f0;
-        background: #f8fafc;
-        color: #1e293b;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--ink);
         font-size: 0.92rem;
       }
+
+      input {
+        flex: 1 1 220px;
+      }
+
       select:focus,
       input:focus {
-        outline: 2px solid #d97706;
-        border-color: #065f46;
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+        border-color: var(--primary);
       }
+
+      .chart-scroll {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
       .chart-box {
-        height: 290px;
+        position: relative;
+        height: 300px;
+        min-width: 560px;
       }
+
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
       table {
         width: 100%;
+        min-width: 600px;
         border-collapse: collapse;
         font-size: 0.9rem;
       }
+
       th,
       td {
         padding: 10px 12px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--border);
         text-align: left;
+        vertical-align: top;
       }
+
       th {
-        background: #f1f5f9;
-        color: #065f46;
+        background: var(--surface-soft);
+        color: var(--primary-dark);
+        font-weight: 700;
+        white-space: nowrap;
       }
+
       tbody tr:hover {
-        background: #f8fafc;
+        background: var(--bg);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        background: var(--surface-soft);
+        color: var(--primary);
+      }
+
+      .empty-row {
+        text-align: center;
+        color: var(--muted);
+        padding: 18px 12px;
+      }
+
+      @media (max-width: 640px) {
+        header {
+          padding: 12px 14px;
+        }
+
+        main {
+          margin: 14px auto 32px;
+          padding: 0 10px;
+        }
+
+        .card {
+          padding: 12px;
+          border-radius: 10px;
+        }
+
+        .chart-box {
+          height: 270px;
+          min-width: 640px;
+        }
       }
     </style>
   </head>
   <body>
     <header>
-      <div><strong>Data Wilayah &amp; Ketua</strong> — Desa Lampuawa</div>
+      <div class="header-title">
+        <strong>Data Wilayah &amp; Ketua</strong> — Desa Lampuawa
+      </div>
       <a href="index.html">← Beranda</a>
     </header>
+
     <main>
-      <div class="card">
+      <section class="card" aria-label="Filter dan Grafik Wilayah">
         <div class="controls">
-          <select id="tingkatFilter">
+          <select id="tingkatFilter" aria-label="Filter tingkat wilayah">
             <option value="all">Semua Tingkat</option>
             <option value="Dusun">Dusun</option>
             <option value="RT">RT</option>
           </select>
           <input
             id="cariInput"
-            type="text"
+            type="search"
             placeholder="Cari dusun, RT, atau ketua..."
+            aria-label="Cari dusun, RT, atau ketua"
           />
         </div>
-        <div class="chart-box"><canvas id="chartWilayah"></canvas></div>
-      </div>
-      <div class="card">
-        <table>
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Wilayah</th>
-              <th>Tingkat</th>
-              <th>Ketua / Penanggung Jawab</th>
-              <th>Penduduk</th>
-            </tr>
-          </thead>
-          <tbody id="tbodyWilayah"></tbody>
-        </table>
-      </div>
+
+        <div class="chart-scroll">
+          <div class="chart-box">
+            <canvas id="chartWilayah"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Tabel Data Wilayah">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Wilayah</th>
+                <th>Tingkat</th>
+                <th>Ketua / Penanggung Jawab</th>
+                <th>Penduduk</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyWilayah"></tbody>
+          </table>
+        </div>
+      </section>
     </main>
+
     <script>
       const WILAYAH_LAMPUAWA = [
         {
@@ -210,39 +339,65 @@
         },
       ];
 
-      let chart;
-      function render() {
-        const tingkat = document.getElementById("tingkatFilter").value;
-        const q = document
-          .getElementById("cariInput")
-          .value.trim()
-          .toLowerCase();
-        const rows = WILAYAH_LAMPUAWA.filter(
-          (r) =>
-            (tingkat === "all" || r.tingkat === tingkat) &&
-            (!q ||
-              r.wilayah.toLowerCase().includes(q) ||
-              r.ketua.toLowerCase().includes(q)),
-        );
+      const tingkatFilterEl = document.getElementById("tingkatFilter");
+      const cariInputEl = document.getElementById("cariInput");
+      const tbodyEl = document.getElementById("tbodyWilayah");
+      const canvasEl = document.getElementById("chartWilayah");
 
-        document.getElementById("tbodyWilayah").innerHTML = rows
-          .map(
-            (r, i) =>
-              `<tr><td>${i + 1}</td><td><strong>${r.wilayah}</strong></td><td>${r.tingkat}</td><td>${r.ketua}</td><td>${r.penduduk.toLocaleString("id-ID")} jiwa</td></tr>`,
-          )
-          .join("");
+      let chart;
+
+      function escapeHtml(text) {
+        return String(text)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      function render() {
+        const tingkat = tingkatFilterEl.value;
+        const query = cariInputEl.value.trim().toLowerCase();
+
+        const rows = WILAYAH_LAMPUAWA.filter((item) => {
+          const matchTingkat = tingkat === "all" || item.tingkat === tingkat;
+          const matchQuery =
+            !query ||
+            item.wilayah.toLowerCase().includes(query) ||
+            item.ketua.toLowerCase().includes(query);
+          return matchTingkat && matchQuery;
+        });
+
+        if (rows.length === 0) {
+          tbodyEl.innerHTML =
+            '<tr><td colspan="5" class="empty-row">Data wilayah tidak ditemukan.</td></tr>';
+        } else {
+          tbodyEl.innerHTML = rows
+            .map(
+              (item, index) => `
+                <tr>
+                  <td>${index + 1}</td>
+                  <td><strong>${escapeHtml(item.wilayah)}</strong></td>
+                  <td><span class="badge">${escapeHtml(item.tingkat)}</span></td>
+                  <td>${escapeHtml(item.ketua)}</td>
+                  <td>${item.penduduk.toLocaleString("id-ID")} jiwa</td>
+                </tr>
+              `,
+            )
+            .join("");
+        }
 
         if (chart) chart.destroy();
-        chart = new Chart(document.getElementById("chartWilayah"), {
+
+        chart = new Chart(canvasEl, {
           type: "bar",
           data: {
-            labels: rows.map((r) => r.wilayah),
+            labels: rows.map((item) => item.wilayah),
             datasets: [
               {
                 label: "Penduduk",
-                data: rows.map((r) => r.penduduk),
-                backgroundColor: "#065f46",
-                hoverBackgroundColor: "#d97706",
+                data: rows.map((item) => item.penduduk),
+                backgroundColor: "#295255",
+                hoverBackgroundColor: "#577877",
                 borderRadius: 6,
               },
             ],
@@ -252,28 +407,40 @@
             maintainAspectRatio: false,
             plugins: {
               legend: {
-                labels: { color: "#1e293b" },
+                labels: { color: "#162623" },
+              },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) =>
+                    ` ${Number(ctx.parsed.y).toLocaleString("id-ID")} jiwa`,
+                },
               },
             },
             scales: {
               x: {
-                ticks: { color: "#1e293b" },
-                grid: { color: "#f1f5f9" },
+                ticks: {
+                  color: "#162623",
+                  maxRotation: 35,
+                  minRotation: 0,
+                  autoSkip: false,
+                },
+                grid: { color: "#e6eef0" },
               },
               y: {
                 beginAtZero: true,
-                ticks: { color: "#1e293b" },
-                grid: { color: "#e2e8f0" },
+                ticks: {
+                  color: "#162623",
+                  callback: (val) => Number(val).toLocaleString("id-ID"),
+                },
+                grid: { color: "#cbd5d6" },
               },
             },
           },
         });
       }
 
-      document
-        .getElementById("tingkatFilter")
-        .addEventListener("change", render);
-      document.getElementById("cariInput").addEventListener("input", render);
+      tingkatFilterEl.addEventListener("change", render);
+      cariInputEl.addEventListener("input", render);
       render();
     </script>
   </body>
