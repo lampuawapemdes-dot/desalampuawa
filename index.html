@@ -217,6 +217,10 @@
           padding: 10px 14px;
         }
 
+        header.nav-drawer-open {
+          z-index: 1005;
+        }
+
         .desa-nav-toggle {
           display: inline-flex;
           align-items: center;
@@ -251,7 +255,8 @@
           background: var(--surface);
           border-left: 1px solid var(--border);
           box-shadow: -10px 0 28px rgba(15, 23, 42, 0.22);
-          z-index: 999;
+          z-index: 1010;
+          pointer-events: auto;
         }
 
         #navigasi.is-open .desa-nav-close-btn {
@@ -289,6 +294,15 @@
           border: 0;
           padding: 2px 0 6px 12px;
           background: transparent;
+        }
+
+        #navigasi.is-open .desa-nav-link,
+        #navigasi.is-open .desa-nav-trigger,
+        #navigasi.is-open .desa-nav-sublink,
+        #navigasi.is-open .desa-nav-close-btn {
+          position: relative;
+          z-index: 1015;
+          pointer-events: auto;
         }
 
         .desa-nav-backdrop.is-open {

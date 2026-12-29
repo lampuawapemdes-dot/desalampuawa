@@ -85,6 +85,7 @@
   target.appendChild(nav);
 
   // --- Slide-over Drawer untuk Mobile ---
+  const headerEl = document.querySelector("header");
   const headerInner = document.querySelector("header .header-inner");
   let setDrawer = () => {};
 
@@ -124,6 +125,7 @@
       const isOpen = Boolean(open);
       target.classList.toggle("is-open", isOpen);
       backdrop.classList.toggle("is-open", isOpen);
+      if (headerEl) headerEl.classList.toggle("nav-drawer-open", isOpen);
       toggleBtn.setAttribute("aria-expanded", String(isOpen));
       toggleBtn.setAttribute(
         "aria-label",
@@ -143,7 +145,9 @@
     });
 
     closeBtn.addEventListener("click", () => setDrawer(false));
-    backdrop.addEventListener("click", () => setDrawer(false));
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) setDrawer(false);
+    });
 
     nav.addEventListener("click", (e) => {
       const link = e.target.closest("a");
@@ -161,7 +165,7 @@
   }
 
   document.addEventListener("click", (e) => {
-    if (!nav.contains(e.target)) {
+    if (!nav.contains(e.target) && !target.contains(e.target)) {
       closeAllDropdowns();
     }
   });
