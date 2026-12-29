@@ -24,6 +24,16 @@
   const ul = document.createElement("ul");
   ul.className = "desa-nav-list";
 
+  function closeAllDropdowns(exceptItem = null) {
+    ul.querySelectorAll(".desa-nav-item.is-open").forEach((other) => {
+      if (other !== exceptItem) {
+        other.classList.remove("is-open");
+        const otherBtn = other.querySelector(".desa-nav-trigger");
+        if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   daftarMenu.forEach((menu) => {
     const li = document.createElement("li");
     li.className = "desa-nav-item";
@@ -60,14 +70,7 @@
         e.stopPropagation();
         const open = li.classList.toggle("is-open");
         btn.setAttribute("aria-expanded", String(open));
-
-        ul.querySelectorAll(".desa-nav-item.is-open").forEach((other) => {
-          if (other !== li) {
-            other.classList.remove("is-open");
-            const otherBtn = other.querySelector(".desa-nav-trigger");
-            if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
-          }
-        });
+        closeAllDropdowns(open ? li : null);
       });
 
       li.appendChild(btn);
@@ -86,6 +89,7 @@
   let setDrawer = () => {};
 
   if (headerInner) {
+    // Hindari duplikasi jika script sempat terpanggil ulang
     let backdrop = document.getElementById("desaNavBackdrop");
     if (!backdrop) {
       backdrop = document.createElement("div");
@@ -102,27 +106,36 @@
       toggleBtn.className = "desa-nav-toggle";
       toggleBtn.setAttribute("aria-label", "Buka menu navigasi");
       toggleBtn.setAttribute("aria-expanded", "false");
+      toggleBtn.setAttribute("aria-controls", "navigasi");
       toggleBtn.innerHTML = "&#9776;";
       headerInner.appendChild(toggleBtn);
     }
 
-    let closeBtn = target.querySelector(".desa-nav-close-btn");
-    if (!closeBtn) {
-      closeBtn = document.createElement("button");
-      closeBtn.type = "button";
-      closeBtn.className = "desa-nav-close-btn";
-      closeBtn.setAttribute("aria-label", "Tutup menu navigasi");
-      closeBtn.innerHTML = "&times;";
-      target.prepend(closeBtn);
-    }
+    // Bersihkan tombol close lama bila ada, lalu buat satu di dalam #navigasi
+    target.querySelectorAll(".desa-nav-close-btn").forEach((el) => el.remove());
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "desa-nav-close-btn";
+    closeBtn.setAttribute("aria-label", "Tutup menu navigasi");
+    closeBtn.innerHTML = "&times;";
+    target.prepend(closeBtn);
 
     setDrawer = (open) => {
-      target.classList.toggle("is-open", open);
-      backdrop.classList.toggle("is-open", open);
-      toggleBtn.setAttribute("aria-expanded", String(open));
-      toggleBtn.innerHTML = open ? "&times;" : "&#9776;";
-      document.body.style.overflow = open ? "hidden" : "";
+      const isOpen = Boolean(open);
+      target.classList.toggle("is-open", isOpen);
+      backdrop.classList.toggle("is-open", isOpen);
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+      toggleBtn.setAttribute(
+        "aria-label",
+        isOpen ? "Tutup menu navigasi" : "Buka menu navigasi",
+      );
+      toggleBtn.innerHTML = isOpen ? "&times;" : "&#9776;";
+      document.body.style.overflow = isOpen ? "hidden" : "";
+      if (!isOpen) closeAllDropdowns();
     };
+
+    // Pastikan tertutup saat pertama kali dimuat
+    setDrawer(false);
 
     toggleBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -138,26 +151,25 @@
         setDrawer(false);
       }
     });
+
+    // Reset state drawer jika layar diperlebar ke desktop
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768 && target.classList.contains("is-open")) {
+        setDrawer(false);
+      }
+    });
   }
 
   document.addEventListener("click", (e) => {
     if (!nav.contains(e.target)) {
-      ul.querySelectorAll(".desa-nav-item.is-open").forEach((item) => {
-        item.classList.remove("is-open");
-        const btn = item.querySelector(".desa-nav-trigger");
-        if (btn) btn.setAttribute("aria-expanded", "false");
-      });
+      closeAllDropdowns();
     }
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       setDrawer(false);
-      ul.querySelectorAll(".desa-nav-item.is-open").forEach((item) => {
-        item.classList.remove("is-open");
-        const btn = item.querySelector(".desa-nav-trigger");
-        if (btn) btn.setAttribute("aria-expanded", "false");
-      });
+      closeAllDropdowns();
     }
   });
 })();
