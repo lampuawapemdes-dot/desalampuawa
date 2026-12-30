@@ -16,7 +16,7 @@
         --primary: #295255;
         --primary-dark: #162623;
         --accent: #577877;
-        --border: #cbd5d6;
+        --border: rgba(22, 38, 35, 0.14);
       }
 
       *,
@@ -34,62 +34,160 @@
         font-family:
           system-ui,
           -apple-system,
+          BlinkMacSystemFont,
           "Segoe UI",
           Roboto,
           sans-serif;
         background: var(--bg);
         color: var(--ink);
+        line-height: 1.6;
       }
 
+      /* Header & Navigasi (disamakan dengan Profil Wilayah) */
       header {
-        background: linear-gradient(
-          135deg,
-          var(--primary-dark),
-          var(--primary)
-        );
-        color: #f0f5f7;
-        padding: 14px 18px;
+        background: #ffffff;
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        border-bottom: 1px solid rgba(22, 38, 35, 0.12);
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      }
+
+      .header-inner {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 10px 18px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
-        border-bottom: 2px solid var(--accent);
+        gap: 16px;
+        flex-wrap: wrap;
       }
 
-      .header-title {
-        min-width: 0;
-        font-size: 0.98rem;
-        line-height: 1.3;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      header a {
-        flex-shrink: 0;
-        color: #f0f5f7;
-        background: rgba(240, 245, 247, 0.12);
-        border: 1px solid rgba(240, 245, 247, 0.35);
-        padding: 6px 12px;
-        border-radius: 8px;
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
         text-decoration: none;
+        color: #162623;
+      }
+
+      .brand-text h1 {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.2;
+        color: #295255;
+      }
+
+      .brand-text p {
+        margin: 0;
+        font-size: 0.72rem;
+        color: #577877;
         font-weight: 600;
-        font-size: 0.86rem;
-        transition:
-          background-color 0.15s ease,
-          color 0.15s ease;
       }
 
-      header a:hover {
+      #navigasi .desa-nav {
+        position: relative;
+        z-index: 60;
+      }
+
+      #navigasi .desa-nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      #navigasi .desa-nav-item {
+        position: relative;
+      }
+
+      #navigasi .desa-nav-link,
+      #navigasi .desa-nav-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #162623;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      #navigasi .desa-nav-link:hover,
+      #navigasi .desa-nav-trigger:hover,
+      #navigasi .desa-nav-item.is-open .desa-nav-trigger {
+        background: rgba(41, 82, 85, 0.12);
+      }
+
+      #navigasi .desa-nav-dropdown {
+        display: none;
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        min-width: 220px;
+        padding: 6px;
+        border-radius: 10px;
         background: #f0f5f7;
-        color: var(--primary-dark);
+        border: 1px solid rgba(22, 38, 35, 0.14);
+        box-shadow: 0 12px 26px rgba(22, 38, 35, 0.18);
+        z-index: 300;
       }
 
-      main {
+      #navigasi .desa-nav-item.is-open .desa-nav-dropdown {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      #navigasi .desa-nav-sublink {
+        padding: 8px 12px;
+        border-radius: 7px;
+        color: #162623;
+        font-size: 14px;
+        text-decoration: none;
+      }
+
+      #navigasi .desa-nav-sublink:hover,
+      #navigasi .desa-nav-link.is-active,
+      #navigasi .desa-nav-sublink.is-active {
+        background: #295255;
+        color: #f0f5f7;
+      }
+
+      /* Konten Data Wilayah */
+      main.container {
         width: 100%;
-        max-width: 1040px;
-        margin: 20px auto 40px;
-        padding: 0 14px;
+        max-width: 1140px;
+        margin: 24px auto 40px;
+        padding: 0 18px;
+      }
+
+      .page-hero {
+        background: var(--primary);
+        color: #f0f5f7;
+        padding: 22px 24px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+      }
+
+      .page-hero h2 {
+        margin: 0 0 4px;
+        font-size: 1.45rem;
+        line-height: 1.25;
+      }
+
+      .page-hero p {
+        margin: 0;
+        color: rgba(240, 245, 247, 0.9);
+        font-size: 0.94rem;
       }
 
       .card {
@@ -98,9 +196,9 @@
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 12px;
-        padding: 16px;
+        padding: 16px 18px;
         margin-bottom: 16px;
-        box-shadow: 0 2px 8px rgba(22, 38, 35, 0.05);
+        box-shadow: 0 4px 12px rgba(22, 38, 35, 0.04);
       }
 
       .controls {
@@ -193,13 +291,18 @@
       }
 
       @media (max-width: 640px) {
-        header {
-          padding: 12px 14px;
+        .header-inner {
+          padding: 10px 14px;
         }
 
-        main {
-          margin: 14px auto 32px;
-          padding: 0 10px;
+        main.container {
+          margin: 16px auto 32px;
+          padding: 0 12px;
+        }
+
+        .page-hero {
+          padding: 18px 16px;
+          border-radius: 12px;
         }
 
         .card {
@@ -216,13 +319,26 @@
   </head>
   <body>
     <header>
-      <div class="header-title">
-        <strong>Data Wilayah &amp; Ketua</strong> — Desa Lampuawa
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <div class="brand-text">
+            <h1>DESA LAMPUAWA</h1>
+            <p>KEC. SUKAMAJU, KAB. LUWU UTARA</p>
+          </div>
+        </a>
+        <div id="navigasi"></div>
       </div>
-      <a href="index.html">← Beranda</a>
     </header>
 
-    <main>
+    <main class="container">
+      <section class="page-hero">
+        <h2>Data Wilayah &amp; Ketua</h2>
+        <p>
+          Sebaran penduduk, dusun, RT, serta penanggung jawab wilayah di Desa
+          Lampuawa.
+        </p>
+      </section>
+
       <section class="card" aria-label="Filter dan Grafik Wilayah">
         <div class="controls">
           <select id="tingkatFilter" aria-label="Filter tingkat wilayah">
@@ -407,7 +523,9 @@
             maintainAspectRatio: false,
             plugins: {
               legend: {
-                labels: { color: "#162623" },
+                position: "top",
+                align: "start",
+                labels: { color: "#162623", boxWidth: 18 },
               },
               tooltip: {
                 callbacks: {
@@ -432,7 +550,7 @@
                   color: "#162623",
                   callback: (val) => Number(val).toLocaleString("id-ID"),
                 },
-                grid: { color: "#cbd5d6" },
+                grid: { color: "rgba(22, 38, 35, 0.14)" },
               },
             },
           },
@@ -443,5 +561,8 @@
       cariInputEl.addEventListener("input", render);
       render();
     </script>
+
+    <script src="data-navigasi.js"></script>
+    <script src="navigasi.js"></script>
   </body>
 </html>
