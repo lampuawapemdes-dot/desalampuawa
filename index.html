@@ -250,7 +250,24 @@
         }
 
         header.nav-drawer-open {
-          z-index: 1050;
+          z-index: 1200 !important;
+        }
+
+        body.nav-drawer-open .floating-widgets {
+          display: none !important;
+        }
+
+        .desa-nav-backdrop.is-open {
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: rgba(15, 23, 42, 0.55);
+          z-index: 1150 !important;
+        }
+
+        #navigasi.is-open {
+          z-index: 1210 !important;
+          background: var(--surface) !important;
         }
 
         body.nav-drawer-open .floating-widgets,
