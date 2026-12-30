@@ -8,13 +8,16 @@
     return;
   }
 
-  const currentFile = (
+  const rawFile = (
     window.location.pathname.split("/").pop() || "index.html"
   ).toLowerCase();
+  const currentFile = rawFile === "" ? "index.html" : rawFile;
 
   function isSamePage(href) {
     if (!href) return false;
-    return href.split("#")[0].toLowerCase() === currentFile;
+    const base = href.split("#")[0].toLowerCase();
+    if (!base) return false;
+    return (base === "index.html" ? "index.html" : base) === currentFile;
   }
 
   const nav = document.createElement("nav");
@@ -90,12 +93,12 @@
   let setDrawer = () => {};
 
   if (headerInner) {
-    // Hindari duplikasi jika script sempat terpanggil ulang
     let backdrop = document.getElementById("desaNavBackdrop");
     if (!backdrop) {
       backdrop = document.createElement("div");
       backdrop.id = "desaNavBackdrop";
       backdrop.className = "desa-nav-backdrop";
+      backdrop.setAttribute("aria-hidden", "true");
       document.body.appendChild(backdrop);
     }
 
@@ -112,7 +115,6 @@
       headerInner.appendChild(toggleBtn);
     }
 
-    // Bersihkan tombol close lama bila ada, lalu buat satu di dalam #navigasi
     target.querySelectorAll(".desa-nav-close-btn").forEach((el) => el.remove());
     const closeBtn = document.createElement("button");
     closeBtn.type = "button";
@@ -121,10 +123,19 @@
     closeBtn.innerHTML = "&times;";
     target.prepend(closeBtn);
 
+    const syncDrawerA11y = (isOpen) => {
+      if (window.innerWidth <= 768) {
+        target.setAttribute("aria-hidden", String(!isOpen));
+      } else {
+        target.removeAttribute("aria-hidden");
+      }
+    };
+
     setDrawer = (open) => {
       const isOpen = Boolean(open);
       target.classList.toggle("is-open", isOpen);
       backdrop.classList.toggle("is-open", isOpen);
+      document.body.classList.toggle("nav-drawer-open", isOpen);
       if (headerEl) headerEl.classList.toggle("nav-drawer-open", isOpen);
       toggleBtn.setAttribute("aria-expanded", String(isOpen));
       toggleBtn.setAttribute(
@@ -133,33 +144,52 @@
       );
       toggleBtn.innerHTML = isOpen ? "&times;" : "&#9776;";
       document.body.style.overflow = isOpen ? "hidden" : "";
+      syncDrawerA11y(isOpen);
       if (!isOpen) closeAllDropdowns();
     };
 
-    // Pastikan tertutup saat pertama kali dimuat
     setDrawer(false);
 
     toggleBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      setDrawer(!target.classList.contains("is-open"));
+      const willOpen = !target.classList.contains("is-open");
+      setDrawer(willOpen);
+      if (willOpen) closeBtn.focus();
     });
 
-    closeBtn.addEventListener("click", () => setDrawer(false));
+    closeBtn.addEventListener("click", () => {
+      setDrawer(false);
+      toggleBtn.focus();
+    });
+
     backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) setDrawer(false);
+      if (e.target === backdrop) {
+        setDrawer(false);
+        toggleBtn.focus();
+      }
     });
 
     nav.addEventListener("click", (e) => {
       const link = e.target.closest("a");
-      if (link && link.getAttribute("href")) {
+      if (
+        link &&
+        link.getAttribute("href") &&
+        link.getAttribute("href") !== "#"
+      ) {
         setDrawer(false);
       }
     });
 
-    // Reset state drawer jika layar diperlebar ke desktop
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 768 && target.classList.contains("is-open")) {
-        setDrawer(false);
+      if (window.innerWidth > 768) {
+        if (target.classList.contains("is-open")) {
+          setDrawer(false);
+        } else {
+          target.removeAttribute("aria-hidden");
+          document.body.classList.remove("nav-drawer-open");
+        }
+      } else {
+        syncDrawerA11y(target.classList.contains("is-open"));
       }
     });
   }

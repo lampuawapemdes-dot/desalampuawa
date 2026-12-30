@@ -59,6 +59,7 @@
       html {
         scroll-behavior: smooth;
         scroll-padding-top: 84px;
+        overflow-x: clip;
       }
       body {
         margin: 0;
@@ -71,6 +72,7 @@
         background: var(--bg);
         color: var(--text);
         line-height: 1.5;
+        overflow-x: clip;
         transition:
           background-color 0.2s ease,
           color 0.2s ease;
@@ -251,6 +253,11 @@
           z-index: 1050;
         }
 
+        body.nav-drawer-open .floating-widgets,
+        header.nav-drawer-open ~ .floating-widgets {
+          display: none;
+        }
+
         .desa-nav-toggle {
           display: inline-flex;
           align-items: center;
@@ -283,9 +290,11 @@
           gap: 8px;
           overflow-y: auto;
           background: var(--surface);
+          color: var(--text);
+          opacity: 1;
           border-left: 1px solid var(--border);
           box-shadow: -10px 0 28px rgba(15, 23, 42, 0.22);
-          z-index: 1070;
+          z-index: 1190;
           pointer-events: auto;
         }
 
@@ -314,8 +323,25 @@
         #navigasi.is-open .desa-nav-link,
         #navigasi.is-open .desa-nav-trigger {
           width: 100%;
+          display: flex;
+          align-items: center;
           justify-content: space-between;
           padding: 10px 12px;
+          background: transparent;
+          color: var(--text);
+        }
+
+        #navigasi.is-open .desa-nav-link:hover,
+        #navigasi.is-open .desa-nav-trigger:hover,
+        #navigasi.is-open .desa-nav-item.is-open .desa-nav-trigger {
+          background: var(--primary-soft);
+          color: var(--primary);
+        }
+
+        #navigasi.is-open .desa-nav-link.is-active,
+        #navigasi.is-open .desa-nav-sublink.is-active {
+          background: var(--primary);
+          color: #ffffff;
         }
 
         #navigasi.is-open .desa-nav-dropdown {
@@ -331,7 +357,7 @@
         #navigasi.is-open .desa-nav-sublink,
         #navigasi.is-open .desa-nav-close-btn {
           position: relative;
-          z-index: 1075;
+          z-index: 1195;
           pointer-events: auto;
         }
 
@@ -339,8 +365,8 @@
           display: block;
           position: fixed;
           inset: 0;
-          background: rgba(15, 23, 42, 0.45);
-          z-index: 1060;
+          background: rgba(15, 23, 42, 0.55);
+          z-index: 1180;
         }
       }
 
