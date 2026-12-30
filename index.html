@@ -891,7 +891,15 @@
       <div class="header-inner">
         <a href="#" class="brand">
           <div class="logo-badge">
-            <img src="logo.png" alt="Logo Desa Lampuawa" />
+            <img
+              id="logoDesa"
+              src="logo.png?v=2"
+              alt="Logo Desa Lampuawa"
+              onerror="
+                this.onerror = null;
+                this.src = './logo.png';
+              "
+            />
           </div>
           <div class="brand-text">
             <h1 id="namaDesa">DESA LAMPUAWA</h1>
@@ -1020,12 +1028,7 @@
             <h3 style="margin: 0 0 6px; border: none; padding: 0">
               Layanan Mandiri
             </h3>
-            <p
-              style="margin: 0; color: var(--muted); font-size: 0.92rem"
-              :
-              text-align:
-              justify;
-            >
+            <p style="margin: 0; color: var(--muted); font-size: 0.92rem">
               Akses persyaratan administrasi surat dan konfirmasi pengajuan desa
               dengan lebih cepat, mudah, dan transparan.
             </p>
