@@ -118,6 +118,7 @@
         flex: 1 1 220px;
       }
       .logo-badge {
+        position: relative;
         width: 46px;
         height: 46px;
         border-radius: 12px;
@@ -130,12 +131,34 @@
         flex-shrink: 0;
         overflow: hidden;
         box-shadow: 0 3px 10px rgba(6, 95, 70, 0.16);
+        transform-style: preserve-3d;
+        animation: sipodecengFlip 3.2s linear infinite;
       }
+
       .logo-badge img {
         width: 100%;
         height: 100%;
         object-fit: contain;
         display: block;
+      }
+
+      .brand:hover .logo-badge {
+        animation-duration: 1.6s;
+      }
+
+      @keyframes sipodecengFlip {
+        0% {
+          transform: perspective(500px) rotateY(0deg);
+        }
+        100% {
+          transform: perspective(500px) rotateY(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .logo-badge {
+          animation: none;
+        }
       }
       .brand-text {
         min-width: 0;

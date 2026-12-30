@@ -1,0 +1,127 @@
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-soft: #ecfdf5;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --primary: #059669;
+  --primary-dark: #047857;
+  --accent: #d97706;
+  --border: #e2e8f0;
+}
+
+body {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+}
+
+header {
+  background: var(--surface) !important;
+  border-bottom-color: var(--border) !important;
+}
+
+.brand-text h1,
+.profil-card h3,
+.card h3,
+.misi-card h3,
+.visi-label,
+.section-header h3,
+.periode,
+.kades-table th,
+.bpd-table th,
+th {
+  color: var(--primary) !important;
+}
+
+.brand-text p,
+.adat-nomor,
+.adat-meta,
+.node-role,
+.bpd-role {
+  color: #b45309 !important;
+}
+
+.profil-hero,
+.sejarah-hero,
+.vm-hero,
+.page-hero,
+.sotk-hero,
+.btn-link,
+.adat-badge,
+.misi-num,
+.node.kades,
+.bpd-node.ketua,
+#navigasi .desa-nav-link.is-active,
+#navigasi .desa-nav-sublink.is-active,
+#navigasi .desa-nav-sublink:hover {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+}
+
+.btn-link:hover,
+.btn-link.secondary:hover {
+  background: var(--primary-dark) !important;
+  color: #ffffff !important;
+}
+
+.btn-link.secondary {
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.logo-badge {
+  border-color: var(--accent) !important;
+}
+
+.visi-box,
+.adat-card {
+  border-left-color: var(--accent) !important;
+}
+
+.adat-section {
+  border-top-color: var(--accent) !important;
+}
+
+.node.bpd-ref {
+  background: #fffbeb !important;
+  border-color: var(--accent) !important;
+}
+.node.bpd-ref .node-role {
+  color: #b45309 !important;
+}
+.node.sekdes {
+  background: #ecfdf5 !important;
+  border-color: var(--primary) !important;
+}
+.node.kasi {
+  background: #fffbeb !important;
+  border-color: var(--accent) !important;
+}
+.node.kaur {
+  background: #f0fdf4 !important;
+  border-color: var(--primary) !important;
+}
+.node.kadus {
+  border-color: var(--primary) !important;
+}
+.node.operator {
+  background: #ecfdf5 !important;
+  border-color: var(--primary) !important;
+}
+.bpd-node.wakil {
+  background: #ecfdf5 !important;
+}
+.bpd-node.sekretaris {
+  background: #f8fafc !important;
+}
+.timeline {
+  border-left-color: var(--primary) !important;
+}
+.timeline li::before,
+.bpd-vline {
+  background: var(--primary) !important;
+}
+.badge {
+  background: var(--surface-soft) !important;
+  color: var(--primary) !important;
+}

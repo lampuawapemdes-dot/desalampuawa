@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="stylesheet" href="navigasi.css" />
+    <link rel="stylesheet" href="navigasi.css" />
+    <link rel="stylesheet" href="tema-utama.css" />
     <title>Sejarah Desa — Desa Lampuawa</title>
     <style>
       * {
@@ -51,6 +52,50 @@
         gap: 11px;
         text-decoration: none;
         color: #162623;
+      }
+
+      .logo-badge {
+        position: relative;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 2px solid #d97706;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3px;
+        flex-shrink: 0;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(6, 95, 70, 0.16);
+        transform-style: preserve-3d;
+        animation: sipodecengFlip 3.2s linear infinite;
+      }
+
+      .logo-badge img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .brand:hover .logo-badge {
+        animation-duration: 1.6s;
+      }
+
+      @keyframes sipodecengFlip {
+        0% {
+          transform: perspective(500px) rotateY(0deg);
+        }
+        100% {
+          transform: perspective(500px) rotateY(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .logo-badge {
+          animation: none;
+        }
       }
 
       .brand-text h1 {
@@ -345,6 +390,16 @@
     <header>
       <div class="header-inner">
         <a href="index.html" class="brand">
+          <div class="logo-badge">
+            <img
+              src="logo.png?v=2"
+              alt="Logo Desa Lampuawa"
+              onerror="
+                this.onerror = null;
+                this.src = './logo.png';
+              "
+            />
+          </div>
           <div class="brand-text">
             <h1>DESA LAMPUAWA</h1>
             <p>KEC. SUKAMAJU, KAB. LUWU UTARA</p>
@@ -421,9 +476,7 @@
 
       <section class="card">
         <h3>Riwayat Kepala Desa</h3>
-        <p>
-          Daftar Kepala Desa Lampuawa Dari Masa ke Masa
-        </p>
+        <p>Daftar Kepala Desa Lampuawa Dari Masa ke Masa</p>
         <div class="kades-table-wrap">
           <table class="kades-table">
             <thead>
@@ -443,31 +496,35 @@
                 <td>1967 - 1982</td>
                 <td>Arsip Desa</td>
               </tr>
+              <tr>
                 <td>2</td>
                 <td>Amir Hasyim</td>
                 <td>Plt. Kades Lampuawa</td>
                 <td>1982 — 1984</td>
                 <td>Arsip Desa</td>
               </tr>
+              <tr>
                 <td>3</td>
                 <td>Abdul Rasjid</td>
                 <td>Kades Lampuawa</td>
                 <td>1984 — 1992</td>
                 <td>Arsip Desa</td>
               </tr>
+              <tr>
                 <td>4</td>
                 <td>Soeratno Broto Kusumo</td>
                 <td>Plt. Kades Lampuawa</td>
                 <td>1992 — 1993</td>
                 <td>Arsip Desa</td>
               </tr>
-              </tr>
+              <tr>
                 <td>5</td>
                 <td>Sahar Supri AR</td>
                 <td>Kades Lampuawa</td>
                 <td>1993 — 2004</td>
                 <td>Arsip Desa</td>
               </tr>
+              <tr>
                 <td>6</td>
                 <td>Drs. Muslim Muchtar, M.Si</td>
                 <td>Pjs. Kades Lampuawa</td>
@@ -475,21 +532,21 @@
                 <td>Arsip Desa</td>
               </tr>
               <tr>
-                <td>3</td>
+                <td>7</td>
                 <td>Nasrum Samarata</td>
                 <td>Kades Lampuawa</td>
                 <td>2007 — 2019</td>
                 <td>Arsip Desa</td>
               </tr>
               <tr>
-                <td>4</td>
+                <td>8</td>
                 <td>Tuwoh, S.Sos</td>
                 <td>Plt. Kades Lampuawa</td>
                 <td>2019 — 2021</td>
                 <td>Arsip Desa</td>
               </tr>
               <tr>
-                <td>5</td>
+                <td>9</td>
                 <td>Haeruddin</td>
                 <td>Kades Lampuawa</td>
                 <td>2021 — Sekarang</td>
@@ -522,7 +579,9 @@
           </article>
           <article class="adat-card">
             <div class="adat-nomor">To Makaka III</div>
-            <h4 class="adat-nama"><strong>Lallo Mamase (Lawelle Petta Tamalulu)</strong></h4>
+            <h4 class="adat-nama">
+              <strong>Lallo Mamase (Lawelle Petta Tamalulu)</strong>
+            </h4>
             <p class="adat-meta">1500 M</p>
           </article>
           <article class="adat-card">
@@ -568,7 +627,7 @@
           <article class="adat-card">
             <div class="adat-nomor">To Makaka XII</div>
             <h4 class="adat-nama"><strong>Sube Lallo Sabbara</strong></h4>
-            <p class="adat-meta">1936 - 1947 </p>
+            <p class="adat-meta">1936 - 1947</p>
           </article>
           <article class="adat-card">
             <div class="adat-nomor">To Makaka XIII</div>
@@ -577,12 +636,16 @@
           </article>
           <article class="adat-card">
             <div class="adat-nomor">To Makaka XIV</div>
-            <h4 class="adat-nama"><strong>Tjule To Nurbaya (Sanda Matutu)</strong></h4>
+            <h4 class="adat-nama">
+              <strong>Tjule To Nurbaya (Sanda Matutu)</strong>
+            </h4>
             <p class="adat-meta">1999 - 2001</p>
           </article>
           <article class="adat-card">
             <div class="adat-nomor">To Makaka XV</div>
-            <h4 class="adat-nama"><strong>Abd Rasjid To Nurhani (Lallo Mangguna)</strong></h4>
+            <h4 class="adat-nama">
+              <strong>Abd Rasjid To Nurhani (Lallo Mangguna)</strong>
+            </h4>
             <p class="adat-meta">2001 - 2025</p>
           </article>
           <article class="adat-card">
@@ -590,7 +653,6 @@
             <h4 class="adat-nama"><strong>Asmawati Abdul Rasyid</strong></h4>
             <p class="adat-meta">2025 - Sekarang</p>
           </article>
-
         </div>
       </section>
     </main>

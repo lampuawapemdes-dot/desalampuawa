@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="navigasi.css" />
+    <link rel="stylesheet" href="tema-utama.css" />
     <title>Profil Wilayah — Desa Lampuawa</title>
     <style>
       * {
@@ -51,6 +52,50 @@
         gap: 11px;
         text-decoration: none;
         color: #162623;
+      }
+
+      .logo-badge {
+        position: relative;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 2px solid #d97706;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3px;
+        flex-shrink: 0;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(6, 95, 70, 0.16);
+        transform-style: preserve-3d;
+        animation: sipodecengFlip 3.2s linear infinite;
+      }
+
+      .logo-badge img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .brand:hover .logo-badge {
+        animation-duration: 1.6s;
+      }
+
+      @keyframes sipodecengFlip {
+        0% {
+          transform: perspective(500px) rotateY(0deg);
+        }
+        100% {
+          transform: perspective(500px) rotateY(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .logo-badge {
+          animation: none;
+        }
       }
 
       .brand-text h1 {
@@ -228,6 +273,16 @@
     <header>
       <div class="header-inner">
         <a href="index.html" class="brand">
+          <div class="logo-badge">
+            <img
+              src="logo.png?v=2"
+              alt="Logo Desa Lampuawa"
+              onerror="
+                this.onerror = null;
+                this.src = './logo.png';
+              "
+            />
+          </div>
           <div class="brand-text">
             <h1>DESA LAMPUAWA</h1>
             <p>KEC. SUKAMAJU, KAB. LUWU UTARA</p>
@@ -268,10 +323,16 @@
             <li>
               <strong>Batas Wilayah:</strong>
             </li>
-            <li><strong>Sebelah Utara</strong> Desa Uraso</li>
-            <li><strong>Sebelah Timur</strong> Desa Minanga Tallu</li>
-            <li><strong>Sebelah Selatan</strong> Desa Cendana Putih II</li>
-            <li><strong>Sebelah Barat</strong> Desa Uraso</li>
+            <li><strong>Sebelah Utara</strong><strong>:</strong> Desa Uraso</li>
+            <li>
+              <strong>Sebelah Timur</strong><strong>:</strong> Desa Minanga
+              Tallu
+            </li>
+            <li>
+              <strong>Sebelah Selatan</strong><strong>:</strong> Desa Cendana
+              Putih II
+            </li>
+            <li><strong>Sebelah Barat</strong><strong>:</strong> Desa Uraso</li>
             <li>
               <strong>Wilayah Administratif :</strong> UPT Pongkase (4 Km dari
               Pusat Desa)

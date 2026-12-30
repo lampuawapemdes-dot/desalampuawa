@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="navigasi.css" />
+    <link rel="stylesheet" href="tema-utama.css" />
     <title>Struktur Organisasi &amp; BPD — Desa Lampuawa</title>
     <style>
       * {
@@ -45,15 +46,63 @@
       }
 
       .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
         text-decoration: none;
         color: #162623;
       }
-      .brand h1 {
+
+      .logo-badge {
+        position: relative;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 2px solid #d97706;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3px;
+        flex-shrink: 0;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(6, 95, 70, 0.16);
+        transform-style: preserve-3d;
+        animation: sipodecengFlip 3.2s linear infinite;
+      }
+
+      .logo-badge img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .brand:hover .logo-badge {
+        animation-duration: 1.6s;
+      }
+
+      @keyframes sipodecengFlip {
+        0% {
+          transform: perspective(500px) rotateY(0deg);
+        }
+        100% {
+          transform: perspective(500px) rotateY(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .logo-badge {
+          animation: none;
+        }
+      }
+
+      .brand-text h1 {
         margin: 0;
         font-size: 1rem;
         color: #295255;
       }
-      .brand p {
+      .brand-text p {
         margin: 0;
         font-size: 0.72rem;
         color: #577877;
@@ -566,8 +615,20 @@
     <header>
       <div class="header-inner">
         <a href="index.html" class="brand">
-          <h1>DESA LAMPUAWA</h1>
-          <p>KEC. SUKAMAJU, KAB. LUWU UTARA</p>
+          <div class="logo-badge">
+            <img
+              src="logo.png?v=2"
+              alt="Logo Desa Lampuawa"
+              onerror="
+                this.onerror = null;
+                this.src = './logo.png';
+              "
+            />
+          </div>
+          <div class="brand-text">
+            <h1>DESA LAMPUAWA</h1>
+            <p>KEC. SUKAMAJU, KAB. LUWU UTARA</p>
+          </div>
         </a>
         <div id="navigasi"></div>
       </div>
@@ -585,7 +646,7 @@
       <!-- BAGIAN 1: STPD / SOTK PEMERINTAH DESA -->
       <section class="section-card" id="pemdes">
         <div class="section-header">
-          <h3>Struktur Organisasi Pemerintah Desa (SOTK / STPD)</h3>
+          <h3>Struktur Organisasi Pemerintah Desa (STPD)</h3>
           <p>
             Klik kotak BPD di sebelah kiri untuk langsung menuju bagan anggota
             BPD di bawah.
