@@ -20,34 +20,41 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
+    <link rel="stylesheet" href="navigasi.css" />
+    <link rel="stylesheet" href="tema-utama.css" />
     <script
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       crossorigin=""
     ></script>
     <style>
       :root {
-        --primary: #065f46;
-        --primary-dark: #064e3b;
-        --primary-soft: rgba(6, 95, 70, 0.08);
-        --accent: #d97706;
-        --accent-dark: #b45309;
-        --bg: #f8fafc;
+        --bg: #f5f7fb;
         --surface: #ffffff;
-        --surface-alt: #f1f5f9;
-        --text: #1e293b;
-        --muted: #64748b;
-        --border: #e2e8f0;
+        --surface-soft: #e8eef9;
+        --surface-alt: #eef2f8;
+        --ink: #172033;
+        --text: #172033;
+        --muted: #4b5b78;
+        --primary: #143d7a;
+        --primary-dark: #0f2e5c;
+        --primary-soft: rgba(20, 61, 122, 0.12);
+        --secondary: #2f6fd6;
+        --accent: #ffc53d;
+        --accent-dark: #b45309;
+        --border: #d8e1f0;
       }
 
       body.dark-mode {
-        --primary: #34d399;
-        --primary-dark: #064e3b;
-        --primary-soft: rgba(52, 211, 153, 0.14);
-        --accent: #f59e0b;
+        --primary: #5b9dff;
+        --primary-dark: #0f2e5c;
+        --primary-soft: rgba(91, 157, 255, 0.16);
+        --secondary: #2f6fd6;
+        --accent: #ffc53d;
         --accent-dark: #d97706;
         --bg: #0f172a;
         --surface: #1e293b;
         --surface-alt: #162032;
+        --ink: #f8fafc;
         --text: #f8fafc;
         --muted: #94a3b8;
         --border: #334155;
@@ -70,7 +77,7 @@
           Roboto,
           sans-serif;
         background: var(--bg);
-        color: var(--text);
+        color: var(--ink);
         line-height: 1.5;
         overflow-x: clip;
         transition:
@@ -130,7 +137,7 @@
         padding: 3px;
         flex-shrink: 0;
         overflow: hidden;
-        box-shadow: 0 3px 10px rgba(6, 95, 70, 0.16);
+        box-shadow: 0 3px 10px rgba(20, 61, 122, 0.16);
         transform-style: preserve-3d;
         animation: sipodecengFlip 3.2s linear infinite;
       }
@@ -414,14 +421,19 @@
       .ticker-bar {
         display: flex;
         align-items: stretch;
-        background: linear-gradient(90deg, #064e3b, #065f46 55%, #b45309);
+        background: linear-gradient(
+          90deg,
+          var(--primary-dark),
+          var(--primary),
+          var(--secondary)
+        );
         color: #ffffff;
         overflow: hidden;
         border-bottom: 2px solid var(--accent);
       }
       .ticker-badge {
         background: var(--accent);
-        color: #ffffff;
+        color: var(--ink);
         font-weight: 800;
         font-size: 0.8rem;
         padding: 8px 14px;
@@ -460,7 +472,12 @@
 
       /* Hero */
       .hero {
-        background: linear-gradient(160deg, #064e3b, #065f46);
+        background: linear-gradient(
+          160deg,
+          var(--primary-dark),
+          var(--primary),
+          var(--secondary)
+        );
         color: #f8fafc;
         padding: 40px 20px 48px;
       }
@@ -472,9 +489,9 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(251, 191, 36, 0.45);
-        color: #ecfdf5;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 197, 61, 0.55);
+        color: #f5f7fb;
         padding: 6px 14px;
         border-radius: 999px;
         font-size: 0.8rem;
@@ -485,7 +502,7 @@
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: #fbbf24;
+        background: var(--accent);
         display: inline-block;
       }
       .hero h2 {
@@ -495,12 +512,12 @@
         font-weight: 800;
       }
       .hero h2 .highlight {
-        color: #fbbf24;
+        color: var(--accent);
         display: block;
       }
       .hero p {
         margin: 0 0 26px;
-        color: #d1fae5;
+        color: #e8eef9;
         font-size: 0.98rem;
         line-height: 1.6;
         max-width: 640px;
@@ -529,14 +546,14 @@
         cursor: pointer;
       }
       .btn-primary-amber {
-        background: #d97706;
-        color: #ffffff;
-        box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+        background: var(--accent);
+        color: var(--ink);
+        box-shadow: 0 4px 12px rgba(255, 197, 61, 0.35);
       }
       .btn-outline-light {
-        background: rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.1);
         color: #ffffff;
-        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        border: 1.5px solid rgba(255, 255, 255, 0.38);
       }
 
       /* Konten Utama */
@@ -562,7 +579,7 @@
         border-radius: 12px;
         box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
         border: 1px solid var(--border);
-        border-top: 4px solid var(--accent);
+        border-top: 4px solid var(--primary);
         text-align: center;
       }
       .stat-card .value {
@@ -607,17 +624,11 @@
       .shortcut-card:hover {
         transform: translateY(-2px);
       }
-      .shortcut-card.purple {
-        background: linear-gradient(135deg, #065f46, #047857);
-      }
-      .shortcut-card.green {
-        background: linear-gradient(135deg, #0f766e, #0d9488);
-      }
-      .shortcut-card.amber {
-        background: linear-gradient(135deg, #b45309, #d97706);
-      }
+      .shortcut-card.purple,
+      .shortcut-card.green,
+      .shortcut-card.amber,
       .shortcut-card.blue {
-        background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
       }
       .shortcut-icon {
         font-size: 2.1rem;
@@ -681,8 +692,8 @@
         width: 96px;
         height: 96px;
         border-radius: 14px;
-        background: #065f46;
-        color: #fbbf24;
+        background: var(--primary);
+        color: var(--accent);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -718,7 +729,7 @@
         flex-direction: column;
         gap: 16px;
         background: var(--primary-soft);
-        border: 1px solid rgba(6, 95, 70, 0.25);
+        border: 1px solid rgba(20, 61, 122, 0.22);
         border-radius: 12px;
         padding: 18px;
       }
@@ -784,7 +795,7 @@
         overflow: hidden;
       }
       .bar-fill {
-        background: linear-gradient(90deg, #065f46, #10b981);
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
         height: 100%;
         border-radius: 999px;
       }
@@ -824,7 +835,7 @@
         align-items: center;
         justify-content: center;
         gap: 6px;
-        background: #065f46;
+        background: var(--primary);
         color: #ffffff;
         border: none;
         padding: 9px 14px;
@@ -836,7 +847,7 @@
         align-self: flex-start;
       }
       .btn:hover {
-        background: #064e3b;
+        background: var(--secondary);
       }
       .btn-secondary {
         background: var(--surface);
@@ -919,14 +930,18 @@
         justify-content: center;
       }
       .float-btn.top-btn {
-        background: #065f46;
+        background: var(--primary);
         color: #ffffff;
-        border-color: #065f46;
+        border-color: var(--primary);
       }
 
       footer {
-        background: #064e3b;
-        color: #d1fae5;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--primary)
+        );
+        color: #e8eef9;
         padding: 28px 16px 84px;
         text-align: center;
         font-size: 0.88rem;
@@ -940,7 +955,7 @@
       }
       .social-links a {
         color: #ffffff;
-        background: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.14);
         padding: 7px 16px;
         border-radius: 999px;
         text-decoration: none;
@@ -948,7 +963,7 @@
         font-weight: 600;
       }
       .social-links a:hover {
-        background: var(--accent-dark);
+        background: var(--secondary);
       }
     </style>
   </head>
@@ -1149,7 +1164,7 @@
       </div>
       <div id="footerJam">Jam Layanan: Senin–Jumat, 08.00–13.00 WITA</div>
       <div class="social-links" id="socialLinks"></div>
-      <div style="margin-top: 10px; font-size: 0.78rem; color: #a7f3d0">
+      <div style="margin-top: 10px; font-size: 0.78rem; color: #dbeafe">
         &copy; <span id="tahunFooter">2026</span> Pemerintah Desa Lampuawa
       </div>
     </footer>
@@ -1411,7 +1426,23 @@
           L.tileLayer(satelliteUrl, { attribution, maxZoom: 18 }).addTo(
             mapKantor,
           );
-          L.marker([-2.56733, 120.409813])
+
+          const kantorIcon = L.divIcon({
+            className: "kantor-pin-wrap",
+            html: `<div style="
+              width: 22px;
+              height: 22px;
+              border-radius: 999px;
+              background: #143d7a;
+              border: 3px solid #ffc53d;
+              box-shadow: 0 3px 10px rgba(20, 61, 122, 0.45);
+            "></div>`,
+            iconSize: [22, 22],
+            iconAnchor: [11, 11],
+            popupAnchor: [0, -12],
+          });
+
+          L.marker([-2.56733, 120.409813], { icon: kantorIcon })
             .addTo(mapKantor)
             .bindPopup("Kantor Desa Lampuawa")
             .openPopup();
@@ -1424,9 +1455,10 @@
             mapWilayah,
           );
           L.polygon(polygon, {
-            color: "#dc2626",
-            fillColor: "#7c3aed",
-            fillOpacity: 0.25,
+            color: "#143d7a",
+            weight: 2,
+            fillColor: "#2f6fd6",
+            fillOpacity: 0.22,
           }).addTo(mapWilayah);
         } catch {}
       }

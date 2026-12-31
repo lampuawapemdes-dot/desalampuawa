@@ -1,13 +1,15 @@
 :root {
-  --bg: #f8fafc;
+  --bg: #f5f7fb;
   --surface: #ffffff;
-  --surface-soft: #ecfdf5;
-  --ink: #1e293b;
-  --muted: #64748b;
-  --primary: #059669;
-  --primary-dark: #047857;
-  --accent: #d97706;
-  --border: #e2e8f0;
+  --surface-soft: #e8eef9;
+  --ink: #172033;
+  --muted: #4b5b78;
+  --primary: #143d7a;
+  --primary-dark: #0f2e5c;
+  --secondary: #2f6fd6;
+  --accent: #ffc53d;
+  --accent-dark: #b45309;
+  --border: #d8e1f0;
 }
 
 body {
@@ -29,7 +31,8 @@ header {
 .periode,
 .kades-table th,
 .bpd-table th,
-th {
+th,
+.stat-card .value {
   color: var(--primary) !important;
 }
 
@@ -37,43 +40,104 @@ th {
 .adat-nomor,
 .adat-meta,
 .node-role,
-.bpd-role {
-  color: #b45309 !important;
+.bpd-role,
+.news-meta {
+  color: var(--accent-dark) !important;
 }
 
+.ticker-bar {
+  background: linear-gradient(
+    90deg,
+    var(--primary-dark),
+    var(--primary),
+    var(--secondary)
+  ) !important;
+  border-bottom-color: var(--primary-dark) !important;
+  color: #ffffff !important;
+}
+
+.ticker-badge {
+  background: var(--accent) !important;
+  color: var(--ink) !important;
+}
+
+.hero,
 .profil-hero,
 .sejarah-hero,
 .vm-hero,
 .page-hero,
 .sotk-hero,
+footer,
+.btn,
 .btn-link,
+.btn-primary-amber,
 .adat-badge,
 .misi-num,
 .node.kades,
 .bpd-node.ketua,
+.float-btn.top-btn,
 #navigasi .desa-nav-link.is-active,
 #navigasi .desa-nav-sublink.is-active,
 #navigasi .desa-nav-sublink:hover {
   background: var(--primary) !important;
   color: #ffffff !important;
+  border-color: var(--primary-dark) !important;
 }
 
+footer {
+  background: linear-gradient(
+    135deg,
+    var(--primary-dark),
+    var(--primary)
+  ) !important;
+}
+
+.btn:hover,
 .btn-link:hover,
-.btn-link.secondary:hover {
-  background: var(--primary-dark) !important;
+.btn-link.secondary:hover,
+.btn-primary-amber:hover {
+  background: var(--secondary) !important;
+  border-color: var(--secondary) !important;
   color: #ffffff !important;
 }
 
 .btn-link.secondary {
+  background: transparent !important;
   color: var(--primary) !important;
   border-color: var(--primary) !important;
 }
 
 .logo-badge {
+  background: var(--surface) !important;
   border-color: var(--accent) !important;
+  box-shadow: 0 3px 10px rgba(20, 61, 122, 0.16) !important;
+}
+
+.stat-card {
+  border-top-color: var(--primary) !important;
+}
+
+.bar-fill {
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    var(--secondary)
+  ) !important;
+}
+
+.shortcut-card.purple,
+.shortcut-card.green,
+.shortcut-card.amber,
+.shortcut-card.blue {
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--secondary)
+  ) !important;
 }
 
 .visi-box,
+.sambutan-box,
 .adat-card {
   border-left-color: var(--accent) !important;
 }
@@ -82,15 +146,24 @@ th {
   border-top-color: var(--accent) !important;
 }
 
+.card,
+.profil-card,
+.sub-card,
+.section-card,
+.misi-card {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
 .node.bpd-ref {
   background: #fffbeb !important;
   border-color: var(--accent) !important;
 }
 .node.bpd-ref .node-role {
-  color: #b45309 !important;
+  color: var(--accent-dark) !important;
 }
 .node.sekdes {
-  background: #ecfdf5 !important;
+  background: var(--surface-soft) !important;
   border-color: var(--primary) !important;
 }
 .node.kasi {
@@ -98,21 +171,21 @@ th {
   border-color: var(--accent) !important;
 }
 .node.kaur {
-  background: #f0fdf4 !important;
-  border-color: var(--primary) !important;
+  background: #eef4fc !important;
+  border-color: var(--secondary) !important;
 }
 .node.kadus {
-  border-color: var(--primary) !important;
+  border-color: var(--secondary) !important;
 }
 .node.operator {
-  background: #ecfdf5 !important;
+  background: var(--surface-soft) !important;
   border-color: var(--primary) !important;
 }
 .bpd-node.wakil {
-  background: #ecfdf5 !important;
+  background: var(--surface-soft) !important;
 }
 .bpd-node.sekretaris {
-  background: #f8fafc !important;
+  background: var(--bg) !important;
 }
 .timeline {
   border-left-color: var(--primary) !important;

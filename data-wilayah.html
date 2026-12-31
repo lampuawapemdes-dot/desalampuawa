@@ -9,15 +9,17 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
       :root {
-        --bg: #f0f5f7;
+        --bg: #f5f7fb;
         --surface: #ffffff;
-        --surface-soft: #e6eef0;
-        --ink: #162623;
-        --muted: #577877;
-        --primary: #295255;
-        --primary-dark: #162623;
-        --accent: #577877;
-        --border: rgba(22, 38, 35, 0.14);
+        --surface-soft: #e8eef9;
+        --ink: #172033;
+        --muted: #4b5b78;
+        --primary: #143d7a;
+        --primary-dark: #0f2e5c;
+        --secondary: #2f6fd6;
+        --accent: #ffc53d;
+        --accent-dark: #b45309;
+        --border: #d8e1f0;
       }
 
       *,
@@ -44,13 +46,13 @@
         line-height: 1.6;
       }
 
-      /* Header & Navigasi (disamakan dengan Profil Wilayah) */
+      /* Header & Navigasi */
       header {
-        background: #ffffff;
+        background: var(--surface);
         position: sticky;
         top: 0;
         z-index: 200;
-        border-bottom: 1px solid rgba(22, 38, 35, 0.12);
+        border-bottom: 1px solid var(--border);
         box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       }
 
@@ -70,7 +72,7 @@
         align-items: center;
         gap: 11px;
         text-decoration: none;
-        color: #162623;
+        color: var(--ink);
       }
 
       .logo-badge {
@@ -78,15 +80,15 @@
         width: 46px;
         height: 46px;
         border-radius: 12px;
-        background: #ffffff;
-        border: 2px solid #d97706;
+        background: var(--surface);
+        border: 2px solid var(--accent);
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 3px;
         flex-shrink: 0;
         overflow: hidden;
-        box-shadow: 0 3px 10px rgba(6, 95, 70, 0.16);
+        box-shadow: 0 3px 10px rgba(20, 61, 122, 0.16);
         transform-style: preserve-3d;
         animation: sipodecengFlip 3.2s linear infinite;
       }
@@ -121,13 +123,13 @@
         margin: 0;
         font-size: 1rem;
         line-height: 1.2;
-        color: #295255;
+        color: var(--primary);
       }
 
       .brand-text p {
         margin: 0;
         font-size: 0.72rem;
-        color: #577877;
+        color: var(--accent-dark);
         font-weight: 600;
       }
 
@@ -159,7 +161,7 @@
         border: 0;
         border-radius: 8px;
         background: transparent;
-        color: #162623;
+        color: var(--ink);
         font-size: 14px;
         font-weight: 500;
         text-decoration: none;
@@ -169,7 +171,8 @@
       #navigasi .desa-nav-link:hover,
       #navigasi .desa-nav-trigger:hover,
       #navigasi .desa-nav-item.is-open .desa-nav-trigger {
-        background: rgba(41, 82, 85, 0.12);
+        background: var(--surface-soft);
+        color: var(--primary);
       }
 
       #navigasi .desa-nav-dropdown {
@@ -180,9 +183,9 @@
         min-width: 220px;
         padding: 6px;
         border-radius: 10px;
-        background: #f0f5f7;
-        border: 1px solid rgba(22, 38, 35, 0.14);
-        box-shadow: 0 12px 26px rgba(22, 38, 35, 0.18);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
         z-index: 300;
       }
 
@@ -195,7 +198,7 @@
       #navigasi .desa-nav-sublink {
         padding: 8px 12px;
         border-radius: 7px;
-        color: #162623;
+        color: var(--ink);
         font-size: 14px;
         text-decoration: none;
       }
@@ -203,8 +206,8 @@
       #navigasi .desa-nav-sublink:hover,
       #navigasi .desa-nav-link.is-active,
       #navigasi .desa-nav-sublink.is-active {
-        background: #295255;
-        color: #f0f5f7;
+        background: var(--primary);
+        color: #ffffff;
       }
 
       /* Konten Data Wilayah */
@@ -216,8 +219,13 @@
       }
 
       .page-hero {
-        background: var(--primary);
-        color: #f0f5f7;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--primary),
+          var(--secondary)
+        );
+        color: #ffffff;
         padding: 22px 24px;
         border-radius: 14px;
         margin-bottom: 18px;
@@ -231,7 +239,7 @@
 
       .page-hero p {
         margin: 0;
-        color: rgba(240, 245, 247, 0.9);
+        color: rgba(255, 255, 255, 0.92);
         font-size: 0.94rem;
       }
 
@@ -243,7 +251,7 @@
         border-radius: 12px;
         padding: 16px 18px;
         margin-bottom: 16px;
-        box-shadow: 0 4px 12px rgba(22, 38, 35, 0.04);
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
       }
 
       .controls {
@@ -310,7 +318,7 @@
 
       th {
         background: var(--surface-soft);
-        color: var(--primary-dark);
+        color: var(--primary);
         font-weight: 700;
         white-space: nowrap;
       }
@@ -424,7 +432,7 @@
                 <th>No</th>
                 <th>Wilayah</th>
                 <th>Tingkat</th>
-                <th>Ketua / Penanggung Jawab</th>
+                <th>Kepala Dusun / RT</th>
                 <th>Penduduk</th>
               </tr>
             </thead>
@@ -439,37 +447,37 @@
         {
           wilayah: "Dusun Lampuawa",
           tingkat: "Dusun",
-          ketua: "Kadus: Yuliani",
+          ketua: "Yuliani",
           penduduk: 517,
         },
         {
           wilayah: "Dusun Pongko",
           tingkat: "Dusun",
-          ketua: "Kadus: Nahjaramil",
+          ketua: "Nahjaramil",
           penduduk: 572,
         },
         {
           wilayah: "Dusun Salumasapi",
           tingkat: "Dusun",
-          ketua: "Kadus: Arwin Arif",
+          ketua: "Arwin Arif",
           penduduk: 318,
         },
         {
           wilayah: "Dusun Pongkase",
           tingkat: "Dusun",
-          ketua: "Kadus: Subair",
+          ketua: "Subair",
           penduduk: 396,
         },
         {
           wilayah: "Dusun Todengen",
           tingkat: "Dusun",
-          ketua: "Kadus: Rusman",
+          ketua: "Rusman",
           penduduk: 86,
         },
         {
           wilayah: "Dusun Salassa",
           tingkat: "Dusun",
-          ketua: "Kadus: Muh. Rezha H.",
+          ketua: "Muh. Rezha H.",
           penduduk: 161,
         },
         {
@@ -567,8 +575,8 @@
               {
                 label: "Penduduk",
                 data: rows.map((item) => item.penduduk),
-                backgroundColor: "#065f46",
-                hoverBackgroundColor: "#047857",
+                backgroundColor: "#143d7a",
+                hoverBackgroundColor: "#2f6fd6",
                 borderRadius: 6,
               },
             ],
@@ -580,7 +588,7 @@
               legend: {
                 position: "top",
                 align: "start",
-                labels: { color: "#162623", boxWidth: 18 },
+                labels: { color: "#172033", boxWidth: 18 },
               },
               tooltip: {
                 callbacks: {
@@ -592,20 +600,20 @@
             scales: {
               x: {
                 ticks: {
-                  color: "#162623",
+                  color: "#172033",
                   maxRotation: 35,
                   minRotation: 0,
                   autoSkip: false,
                 },
-                grid: { color: "#e6eef0" },
+                grid: { color: "#e8eef9" },
               },
               y: {
                 beginAtZero: true,
                 ticks: {
-                  color: "#162623",
+                  color: "#172033",
                   callback: (val) => Number(val).toLocaleString("id-ID"),
                 },
-                grid: { color: "rgba(22, 38, 35, 0.14)" },
+                grid: { color: "rgba(20, 61, 122, 0.14)" },
               },
             },
           },
